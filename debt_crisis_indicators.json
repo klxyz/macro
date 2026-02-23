@@ -1,0 +1,3435 @@
+{
+  "metadata": {
+    "source": "Ray Dalio - Principles for Navigating Big Debt Crises",
+    "documents_analyzed": [
+      "big-debt-crises-deflationary_crisis_overview.pdf (Pages 16-39: Deflationary Debt Cycle)",
+      "big-debt-crises-wartime.pdf (Pages 58-65: Inflationary/Hyperinflation + War Economies + Summary)"
+    ],
+    "purpose": "Dashboard evaluation of current US economy against archetypal debt crisis indicators",
+    "cycle_phases": [
+      {
+        "phase": 1,
+        "name": "Early Part of the Cycle",
+        "description": "Goldilocks period, debt growth finances productive activity"
+      },
+      {
+        "phase": 2,
+        "name": "Bubble",
+        "description": "Debt rises faster than incomes, self-reinforcing asset appreciation"
+      },
+      {
+        "phase": 3,
+        "name": "Top",
+        "description": "Leveraged, overpriced, ripe for reversal"
+      },
+      {
+        "phase": 4,
+        "name": "Depression",
+        "description": "Interest rates hit 0%, monetary policy loses effectiveness"
+      },
+      {
+        "phase": 5,
+        "name": "Beautiful Deleveraging",
+        "description": "Balanced mix of printing, austerity, restructuring"
+      },
+      {
+        "phase": 6,
+        "name": "Pushing on a String",
+        "description": "QE loses effectiveness, MP3 needed"
+      },
+      {
+        "phase": 7,
+        "name": "Normalization",
+        "description": "5-10 year recovery to prior peak"
+      }
+    ]
+  },
+  "categories": {
+    "debt_and_leverage": {
+      "description": "Core debt burden and leverage metrics from the text",
+      "indicators": [
+        {
+          "id": "total_debt_to_gdp",
+          "name": "Total Debt to GDP",
+          "description": "Total debt of the economy as % of GDP. Archetypal bubble peak ~300% of GDP.",
+          "source_quote": "total debt-to-income levels averaged around 300 percent of GDP",
+          "relevance": "Primary cycle positioning metric",
+          "phase_relevance": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "TCMDO",
+              "name": "Total Credit Market Debt Outstanding"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "GFDEBTN",
+              "name": "Federal Debt Total Public Debt"
+            },
+            {
+              "provider": "BIS",
+              "endpoint": "credit/total",
+              "name": "BIS Total Credit to Non-Financial Sector"
+            }
+          ],
+          "archetypal_values": {
+            "bubble_peak": "~300% GDP",
+            "change_during_bubble": "20-25% GDP increase over ~3 years"
+          }
+        },
+        {
+          "id": "debt_service_to_gdp",
+          "name": "Debt Service Payments to GDP",
+          "description": "Total debt service payments relative to GDP. Better measure than debt/GDP alone.",
+          "source_quote": "debt service payments to income for the economy as a whole, which is better, are useful but ultimately inadequate measures",
+          "relevance": "Measures actual cash flow burden, not just stock of debt",
+          "phase_relevance": [
+            2,
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "TDSP",
+              "name": "Household Debt Service Payments as % of DPI"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "FODSP",
+              "name": "Financial Obligations Ratio"
+            },
+            {
+              "provider": "BIS",
+              "endpoint": "credit/dsr",
+              "name": "BIS Debt Service Ratios"
+            }
+          ]
+        },
+        {
+          "id": "debt_growth_vs_income_growth",
+          "name": "Debt Growth Rate vs Income Growth Rate",
+          "description": "In bubbles, debt grows faster than incomes. Key divergence metric.",
+          "source_quote": "debts rise faster than incomes, and they produce accelerating strong asset returns and growth",
+          "relevance": "Core bubble detection - when debt grows 40% faster than income over bubble period",
+          "phase_relevance": [
+            1,
+            2,
+            3
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "TCMDO",
+              "name": "Total Credit Market Debt (for debt growth)"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "GDP",
+              "name": "Nominal GDP (for income growth)"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "A067RC1Q156SBEA",
+              "name": "Personal Income"
+            }
+          ],
+          "archetypal_values": {
+            "bubble_debt_growth": "32% (range 17-45%)",
+            "bubble_income_growth": "13% (range 8-20%)",
+            "debt_growing_faster_than_income": "40% (range 14-79%)"
+          }
+        },
+        {
+          "id": "change_in_debt_gdp_ratio_annualized",
+          "name": "Change in Debt-to-GDP Ratio (Annualized)",
+          "description": "Rate of change of leverage. Rapid increases signal bubble phase.",
+          "relevance": "Velocity of leveraging up",
+          "phase_relevance": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "TCMDO",
+              "name": "Derive from total credit / GDP"
+            },
+            {
+              "provider": "BIS",
+              "endpoint": "credit/gap",
+              "name": "Credit-to-GDP gap"
+            }
+          ]
+        },
+        {
+          "id": "household_debt_to_net_worth",
+          "name": "Household Debt as % of Net Worth",
+          "description": "Debt relative to household assets. Rose sharply before 1929 and 2008.",
+          "source_quote": "Debt levels also rise relative to net worth",
+          "relevance": "Shows real leverage of household sector",
+          "phase_relevance": [
+            2,
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "CMDEBT",
+              "name": "Household Credit Market Debt Outstanding"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BOGZ1FL192090005Q",
+              "name": "Household Net Worth"
+            }
+          ]
+        },
+        {
+          "id": "bank_leverage_ratio",
+          "name": "Bank Leverage Ratio",
+          "description": "Banks typically leveraged 12:1 to 15:1. A 30% asset write-down at 2:1 leverage = 60% net worth loss.",
+          "source_quote": "banks are typically leveraged about 12:1 or 15:1, that picture is obviously devastating",
+          "relevance": "Systemic fragility measure",
+          "phase_relevance": [
+            2,
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "EQTA",
+              "name": "Bank Equity to Total Assets Ratio"
+            },
+            {
+              "provider": "FDIC",
+              "endpoint": "statistics",
+              "name": "FDIC Quarterly Banking Profile - Leverage Ratios"
+            }
+          ]
+        },
+        {
+          "id": "fiscal_deficit_to_gdp",
+          "name": "Fiscal Deficit as % of GDP",
+          "description": "Government fiscal balance. Deficits widen to ~6% GDP during deleveraging stimulus.",
+          "source_quote": "deficits widen to about 6 percent of GDP",
+          "relevance": "Fiscal policy response and sustainability",
+          "phase_relevance": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "FYFSD",
+              "name": "Federal Surplus or Deficit"
+            },
+            {
+              "provider": "CBO",
+              "endpoint": "budget/historical",
+              "name": "CBO Historical Budget Data"
+            }
+          ],
+          "archetypal_values": {
+            "peak_fiscal_deficit_avg": "-6% GDP",
+            "peak_fiscal_deficit_range": "-14% to -1%"
+          }
+        },
+        {
+          "id": "govt_spending_pct_gdp",
+          "name": "Government Spending as % of GDP",
+          "description": "In wartime, govt share of GDP rises dramatically. Key structural indicator.",
+          "source_quote": "rapid rise in government spending relative to private spending",
+          "phase_relevance": [
+            4,
+            5,
+            6
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "W068RCQ027SBEA",
+              "name": "Government Total Expenditures"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "FGEXPND",
+              "name": "Federal Government Current Expenditures"
+            }
+          ]
+        }
+      ]
+    },
+    "interest_rates_and_monetary_policy": {
+      "description": "Central bank policy, yield curve, and monetary conditions",
+      "indicators": [
+        {
+          "id": "nominal_short_rate",
+          "name": "Nominal Short-Term Interest Rate",
+          "description": "Fed funds rate or equivalent. Falls to ~0% in depression phase. Peak rate comes ~5 months before stock market top.",
+          "source_quote": "Short rates typically peak just a few months before the top in the stock market",
+          "relevance": "MP1 tool; approaching 0% signals transition to MP2/MP3",
+          "phase_relevance": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "FEDFUNDS",
+              "name": "Effective Federal Funds Rate"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "DFF",
+              "name": "Daily Federal Funds Rate"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "DTB3",
+              "name": "3-Month Treasury Bill Rate"
+            }
+          ]
+        },
+        {
+          "id": "yield_curve_spread",
+          "name": "Yield Curve Spread (SR - LR)",
+          "description": "Flattening/inversion precedes bubble top. Archetypal flattening of ~1.4% during bubble.",
+          "source_quote": "Yield curve flattens (SR - LR) 1.4% [range 0.9% to 1.7%]",
+          "relevance": "Classic recession/crisis predictor; flat/inverted = cash hoarding incentive",
+          "phase_relevance": [
+            2,
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "T10Y2Y",
+              "name": "10-Year minus 2-Year Treasury Spread"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "T10Y3M",
+              "name": "10-Year minus 3-Month Treasury Spread"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "T10YFF",
+              "name": "10-Year minus Fed Funds Rate"
+            }
+          ]
+        },
+        {
+          "id": "real_interest_rate",
+          "name": "Real Interest Rate",
+          "description": "Nominal rate minus inflation. Negative real rates encourage shorting cash and buying real assets.",
+          "source_quote": "higher inflation and money printing lower real interest rates",
+          "relevance": "Drives inflationary spiral behavior when negative",
+          "phase_relevance": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "REAINTRATREARAT10Y",
+              "name": "10-Year Real Interest Rate"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "DFII10",
+              "name": "10-Year TIPS Yield"
+            }
+          ]
+        },
+        {
+          "id": "credit_spreads",
+          "name": "Credit Spreads (Investment Grade & High Yield)",
+          "description": "Widen at top and during depression as risk is repriced. Early warning signal.",
+          "source_quote": "credit spreads start to tick up, and risky lending slows",
+          "relevance": "Risk appetite and credit stress indicator",
+          "phase_relevance": [
+            3,
+            4,
+            5
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "BAMLC0A0CM",
+              "name": "ICE BofA US Corporate Index OAS"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BAMLH0A0HYM2",
+              "name": "ICE BofA US High Yield OAS"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BAA10Y",
+              "name": "Moody's BAA minus 10Y Treasury"
+            }
+          ]
+        },
+        {
+          "id": "money_supply_to_gdp",
+          "name": "Money Supply as % of GDP",
+          "description": "Central bank money creation. Rises sharply during monetization phase. Avg peak ~4% GDP/yr creation.",
+          "source_quote": "On average the printing of money has been around 4 percent of GDP per year",
+          "relevance": "Tracks MP2/MP3 intensity",
+          "phase_relevance": [
+            4,
+            5,
+            6
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "M2SL",
+              "name": "M2 Money Stock"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BOGMBASE",
+              "name": "Monetary Base"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "WALCL",
+              "name": "Fed Total Assets (Balance Sheet)"
+            }
+          ],
+          "archetypal_values": {
+            "peak_money_creation_avg": "4% GDP/yr",
+            "peak_money_creation_range": "1-9% GDP/yr"
+          }
+        },
+        {
+          "id": "fed_balance_sheet",
+          "name": "Federal Reserve Balance Sheet / Total Assets",
+          "description": "Direct measure of QE (MP2). Two waves: initial liquidity injection, then large-scale asset purchases.",
+          "source_quote": "central banks first provide liquidity to stressed institutions, and then they conduct large-scale asset purchases",
+          "relevance": "Scale of monetary intervention",
+          "phase_relevance": [
+            4,
+            5,
+            6
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "WALCL",
+              "name": "Fed Total Assets"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "WTREGEN",
+              "name": "Fed Treasury Holdings"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "WSHOMCB",
+              "name": "Fed MBS Holdings"
+            }
+          ]
+        },
+        {
+          "id": "money_growth_3yr_annualized",
+          "name": "3-Year Money Growth (% GDP Annualized)",
+          "description": "Dalio's specific metric for tracking monetization waves.",
+          "source_quote": "USA 3Yr Money Growth (%GDP Ann) chart shows monetization begins",
+          "relevance": "Identifies start and intensity of monetization",
+          "phase_relevance": [
+            4,
+            5,
+            6
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "M2SL",
+              "name": "M2 (derive 3yr growth vs GDP)"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BOGMBASE",
+              "name": "Monetary Base (derive 3yr growth vs GDP)"
+            }
+          ]
+        }
+      ]
+    },
+    "asset_prices_and_wealth_effects": {
+      "description": "Equity, real estate, gold, and financial asset valuations",
+      "indicators": [
+        {
+          "id": "equity_price_index",
+          "name": "Equity Price Index (Real and Nominal)",
+          "description": "Archetypal bubble sees ~48% rally (range 22-68%). Depression sees ~50% decline. Recovery takes ~119 months avg.",
+          "source_quote": "Equity markets extend rally 48% [range 22% to 68%]... declines in equity prices are typically around 50 percent",
+          "relevance": "Wealth effect driver, bubble gauge, recovery tracker",
+          "phase_relevance": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "data_sources": [
+            {
+              "provider": "market",
+              "ticker": "SPY",
+              "name": "S&P 500 ETF"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "SP500",
+              "name": "S&P 500 Index"
+            },
+            {
+              "provider": "shiller",
+              "url": "http://www.econ.yale.edu/~shiller/data.htm",
+              "name": "Shiller CAPE / Real S&P 500"
+            }
+          ],
+          "archetypal_values": {
+            "bubble_rally": "48% (range 22-68%)",
+            "depression_decline": "~50%",
+            "equity_drawdown_length_avg": "119 months (range 60-249)",
+            "gdp_drawdown_length_avg": "72 months (range 25-106)"
+          }
+        },
+        {
+          "id": "equity_valuations",
+          "name": "Equity Valuations (P/E, CAPE, P/S)",
+          "description": "Prices high relative to traditional measures is bubble indicator #1.",
+          "source_quote": "Prices are high relative to traditional measures",
+          "relevance": "Bubble detection criterion 1 of 7",
+          "phase_relevance": [
+            2,
+            3
+          ],
+          "data_sources": [
+            {
+              "provider": "shiller",
+              "metric": "CAPE",
+              "name": "Cyclically Adjusted P/E (Shiller)"
+            },
+            {
+              "provider": "market",
+              "metric": "forward_pe",
+              "name": "S&P 500 Forward P/E"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "WILL5000PR",
+              "name": "Wilshire 5000 (total market cap)"
+            },
+            {
+              "provider": "worldbank",
+              "metric": "market_cap_to_gdp",
+              "name": "Buffett Indicator"
+            }
+          ]
+        },
+        {
+          "id": "gold_price",
+          "name": "Gold Price (Local Currency)",
+          "description": "Key alternative store of value. Rises sharply during monetization and hyperinflation.",
+          "source_quote": "gold becomes the preferred asset to hold, shares are a disaster even though they rise in local currency, and bonds are wiped out",
+          "relevance": "Safe haven demand, currency confidence signal",
+          "phase_relevance": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "GOLDAMGBD228NLBM",
+              "name": "Gold Fixing Price (London)"
+            },
+            {
+              "provider": "market",
+              "ticker": "GLD",
+              "name": "Gold ETF"
+            }
+          ],
+          "archetypal_values": {
+            "fx_decline_vs_gold_avg": "-44%",
+            "fx_decline_vs_gold_range": "-58% to -37%"
+          }
+        },
+        {
+          "id": "real_estate_prices",
+          "name": "Real Estate / Housing Prices",
+          "description": "Key bubble asset class in 2008, 1929, Japan 1989.",
+          "source_quote": "residential and commercial real estate, private equity, lower grade credits... were the assets that were bought at high prices and on lots of leverage",
+          "relevance": "Collateral values drive lending capacity",
+          "phase_relevance": [
+            2,
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "CSUSHPINSA",
+              "name": "Case-Shiller US Home Price Index"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "MSPUS",
+              "name": "Median Sales Price of Houses"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "USSTHPI",
+              "name": "FHFA House Price Index"
+            }
+          ]
+        },
+        {
+          "id": "commodity_prices",
+          "name": "Commodity Price Indices",
+          "description": "Store of value during inflationary deleveragings. Investment principle: buy commodities.",
+          "source_quote": "get short the currency... buy commodities, and invest in commodity industries (like gold, coal, and metals)",
+          "relevance": "Inflation hedge demand, real asset preference",
+          "phase_relevance": [
+            4,
+            5,
+            6
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "PPIACO",
+              "name": "Producer Price Index - All Commodities"
+            },
+            {
+              "provider": "market",
+              "ticker": "DBC",
+              "name": "Invesco DB Commodity ETF"
+            },
+            {
+              "provider": "market",
+              "ticker": "CL=F",
+              "name": "Crude Oil Futures"
+            }
+          ]
+        }
+      ]
+    },
+    "bubble_detection_framework": {
+      "description": "Dalio's 7 criteria for identifying bubbles, with data sources for each",
+      "indicators": [
+        {
+          "id": "bubble_criterion_1",
+          "name": "Prices High Relative to Traditional Measures",
+          "description": "All 10 historical bubbles studied showed 'Yes'",
+          "data_sources": [
+            {
+              "metric": "shiller_cape",
+              "name": "CAPE Ratio vs historical average"
+            },
+            {
+              "metric": "market_cap_to_gdp",
+              "name": "Buffett Indicator"
+            },
+            {
+              "metric": "price_to_sales",
+              "name": "S&P 500 Price/Sales"
+            },
+            {
+              "metric": "price_to_book",
+              "name": "S&P 500 Price/Book"
+            }
+          ]
+        },
+        {
+          "id": "bubble_criterion_2",
+          "name": "Prices Discounting Future Rapid Price Appreciation",
+          "description": "Market pricing in continued rapid gains. All 10 historical cases = Yes.",
+          "data_sources": [
+            {
+              "metric": "forward_pe_vs_trailing",
+              "name": "Forward vs Trailing P/E gap"
+            },
+            {
+              "metric": "analyst_growth_expectations",
+              "name": "Consensus earnings growth estimates"
+            },
+            {
+              "metric": "options_implied_vol_skew",
+              "name": "Put/Call implied vol skew"
+            }
+          ]
+        },
+        {
+          "id": "bubble_criterion_3",
+          "name": "Broad Bullish Sentiment",
+          "description": "Widespread optimism. Harder to measure; present in 6/10 historical cases.",
+          "data_sources": [
+            {
+              "provider": "AAII",
+              "metric": "bull_bear_spread",
+              "name": "AAII Investor Sentiment Survey"
+            },
+            {
+              "provider": "michigan",
+              "metric": "consumer_sentiment",
+              "name": "U of Michigan Consumer Sentiment"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "UMCSENT",
+              "name": "Consumer Sentiment Index"
+            },
+            {
+              "provider": "cnn",
+              "metric": "fear_greed",
+              "name": "CNN Fear & Greed Index"
+            }
+          ]
+        },
+        {
+          "id": "bubble_criterion_4",
+          "name": "Purchases Financed by High Leverage",
+          "description": "Leverage-driven buying. Present in 9/10 historical cases.",
+          "data_sources": [
+            {
+              "provider": "FINRA",
+              "metric": "margin_debt",
+              "name": "NYSE Margin Debt"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BOGZ1FL663067003Q",
+              "name": "Security Brokers Margin Accounts"
+            },
+            {
+              "metric": "leveraged_loan_issuance",
+              "name": "Leveraged Loan New Issuance Volume"
+            },
+            {
+              "metric": "clo_issuance",
+              "name": "CLO New Issuance Volume"
+            }
+          ]
+        },
+        {
+          "id": "bubble_criterion_5",
+          "name": "Extended Forward Purchases / Speculation",
+          "description": "Inventory building, forward contracts. Present in 6/10 cases.",
+          "data_sources": [
+            {
+              "metric": "business_inventories",
+              "name": "Business Inventories to Sales Ratio"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "ISRATIO",
+              "name": "Inventory to Sales Ratio"
+            },
+            {
+              "metric": "capex_to_depreciation",
+              "name": "Capital Expenditure vs Depreciation"
+            }
+          ]
+        },
+        {
+          "id": "bubble_criterion_6",
+          "name": "New Buyers Entered the Market",
+          "description": "Previously absent participants entering. Present in 7/10 cases.",
+          "data_sources": [
+            {
+              "metric": "new_brokerage_accounts",
+              "name": "New Retail Brokerage Account Openings"
+            },
+            {
+              "metric": "ipo_volume",
+              "name": "IPO Issuance Volume"
+            },
+            {
+              "metric": "spac_volume",
+              "name": "SPAC Issuance Volume"
+            },
+            {
+              "metric": "retail_options_volume",
+              "name": "Retail Options Trading Volume"
+            }
+          ]
+        },
+        {
+          "id": "bubble_criterion_7",
+          "name": "Stimulative Policy Threatens to Inflate Bubble Further",
+          "description": "Monetary policy too loose given asset prices. Present in 8/10 cases.",
+          "data_sources": [
+            {
+              "metric": "taylor_rule_gap",
+              "name": "Taylor Rule implied rate vs actual rate"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "FEDFUNDS",
+              "name": "Fed Funds Rate"
+            },
+            {
+              "metric": "financial_conditions_index",
+              "name": "Chicago Fed Financial Conditions Index"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "NFCI",
+              "name": "National Financial Conditions Index"
+            }
+          ]
+        }
+      ]
+    },
+    "credit_and_banking_system": {
+      "description": "Shadow banking, lending standards, financial system health",
+      "indicators": [
+        {
+          "id": "shadow_banking_size",
+          "name": "Shadow Banking / Non-Bank Lending Share",
+          "description": "Unregulated lending outside traditional banking. Grows during bubbles.",
+          "source_quote": "new types of lending institutions that are largely unregulated develop (these non-bank lending institutions are referred to collectively as a 'shadow banking' system)",
+          "relevance": "Systemic risk from unregulated credit",
+          "phase_relevance": [
+            2,
+            3
+          ],
+          "data_sources": [
+            {
+              "provider": "FSB",
+              "endpoint": "nbfi-monitoring",
+              "name": "FSB Global Monitoring Report on NBFI"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BOGZ1FL504104005Q",
+              "name": "Other Financial Intermediaries Credit"
+            }
+          ]
+        },
+        {
+          "id": "lending_standards",
+          "name": "Bank Lending Standards (Tightening/Loosening)",
+          "description": "Credit standards fall during bubble, tighten at top.",
+          "source_quote": "As new speculators and lenders enter the market and confidence increases, credit standards fall",
+          "relevance": "Leading indicator of credit cycle turning points",
+          "phase_relevance": [
+            2,
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "DRTSCILM",
+              "name": "Net % Banks Tightening Standards for C&I Loans to Large Firms"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "DRTSCLCC",
+              "name": "Net % Banks Tightening Standards for Credit Cards"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "SUBLPDRCSC",
+              "name": "Subprime Auto Loan Delinquency Rate"
+            }
+          ]
+        },
+        {
+          "id": "loan_delinquency_rates",
+          "name": "Loan Delinquency and Default Rates",
+          "description": "Riskiest debtors start missing payments ~6 months before economic peak.",
+          "source_quote": "credit/debt problems start to emerge about half a year ahead of the peak in the economy",
+          "relevance": "Early warning of credit stress",
+          "phase_relevance": [
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "DRSFRMACBS",
+              "name": "Delinquency Rate on Single-Family Mortgages"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "DRCCLACBS",
+              "name": "Delinquency Rate on Credit Card Loans"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "DRBLACBS",
+              "name": "Delinquency Rate on Business Loans"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "DRSFRMACBS",
+              "name": "Total Noncurrent Loans to Total Loans"
+            }
+          ]
+        },
+        {
+          "id": "private_credit_growth",
+          "name": "Private Credit Growth Rate",
+          "description": "Credit creation slows/contracts in depression, doesn't pick up even with QE in 'pushing on a string' phase.",
+          "source_quote": "If they provide QE and private credit growth doesn't pick up, policy makers feel like they are pushing on a string",
+          "relevance": "Effectiveness of monetary transmission",
+          "phase_relevance": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "TOTLL",
+              "name": "Total Loans and Leases at Commercial Banks"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BUSLOANS",
+              "name": "Commercial and Industrial Loans"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "CONSUMER",
+              "name": "Consumer Loans at Commercial Banks"
+            }
+          ]
+        },
+        {
+          "id": "debt_maturity_profile",
+          "name": "Average Debt Maturity",
+          "description": "Maturities shorten during inflationary deleveragings as investors demand shorter duration.",
+          "source_quote": "Investors shorten the duration of their lending, or stop lending entirely... During inflationary deleveragings, average debt maturities always fall",
+          "relevance": "Roll-over risk and confidence indicator",
+          "phase_relevance": [
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "treasury",
+              "endpoint": "debt/avg_maturity",
+              "name": "Average Maturity of Treasury Debt"
+            },
+            {
+              "metric": "corporate_debt_maturity_wall",
+              "name": "Corporate Debt Maturity Schedule"
+            }
+          ]
+        },
+        {
+          "id": "asset_liability_mismatches",
+          "name": "Asset-Liability Mismatches",
+          "description": "Borrowing short to lend long, liquid liabilities for illiquid assets, currency mismatches.",
+          "source_quote": "Large asset-liability mismatches increase in the forms of a) borrowing short-term to lend long-term, b) taking on liquid liabilities to invest in illiquid assets",
+          "relevance": "Fragility to liquidity shocks",
+          "phase_relevance": [
+            2,
+            3
+          ],
+          "data_sources": [
+            {
+              "metric": "bank_duration_gap",
+              "name": "Bank Unrealized Losses on Securities (HTM/AFS)"
+            },
+            {
+              "provider": "FDIC",
+              "metric": "unrealized_losses",
+              "name": "FDIC Unrealized Losses on Investment Securities"
+            }
+          ]
+        }
+      ]
+    },
+    "inflation_and_currency": {
+      "description": "CPI, currency dynamics, capital flows - critical for inflationary vs deflationary path",
+      "indicators": [
+        {
+          "id": "cpi_inflation",
+          "name": "Consumer Price Inflation (CPI)",
+          "description": "Core and headline. Rising inflation + capacity constraints at bubble top.",
+          "source_quote": "Unemployment is normally at cyclical lows and inflation rates are rising",
+          "relevance": "Central bank reaction function driver",
+          "phase_relevance": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "CPIAUCSL",
+              "name": "CPI All Items"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "CPILFESL",
+              "name": "CPI Core (ex Food & Energy)"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "PCEPI",
+              "name": "PCE Price Index"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "PCEPILFE",
+              "name": "Core PCE Price Index"
+            }
+          ]
+        },
+        {
+          "id": "ppi_inflation",
+          "name": "Producer Price Inflation (PPI)",
+          "description": "Input cost pressures, leads CPI",
+          "relevance": "Upstream inflation signal",
+          "phase_relevance": [
+            2,
+            3
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "PPIFIS",
+              "name": "PPI Final Demand"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "PPIACO",
+              "name": "PPI All Commodities"
+            }
+          ]
+        },
+        {
+          "id": "currency_exchange_rate",
+          "name": "Real Effective Exchange Rate / DXY",
+          "description": "Currency decline drives inflationary deleveraging path. Archetypal decline shown in Real FX vs TWI chart.",
+          "source_quote": "real interest rates need to rise less if real exchange rates fall more (and vice versa)",
+          "relevance": "Determines deflationary vs inflationary deleveraging",
+          "phase_relevance": [
+            3,
+            4,
+            5
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "DTWEXBGS",
+              "name": "Trade Weighted US Dollar Index: Broad"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "RBUSBIS",
+              "name": "Real Broad Effective Exchange Rate for US"
+            },
+            {
+              "provider": "market",
+              "ticker": "DX-Y.NYB",
+              "name": "US Dollar Index (DXY)"
+            }
+          ]
+        },
+        {
+          "id": "capital_flows",
+          "name": "Capital Inflows/Outflows",
+          "description": "Net capital flows determine if currency dynamic is supportive or destructive.",
+          "source_quote": "the central bank's trade-offs between inflation and growth are easier to manage when money is flowing into a country's currency/debt and more difficult to manage when it's flowing out",
+          "relevance": "Critical for inflationary depression risk assessment",
+          "phase_relevance": [
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "treasury",
+              "endpoint": "tic",
+              "name": "Treasury International Capital (TIC) Data"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BOPGSTB",
+              "name": "Trade Balance (Goods and Services)"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "IEABC",
+              "name": "Current Account Balance"
+            }
+          ]
+        },
+        {
+          "id": "foreign_fx_reserves",
+          "name": "Foreign Exchange Reserves",
+          "description": "War chest for defending currency. Losing side draws down reserves significantly.",
+          "source_quote": "Central banks accumulate war chest of reserves, losing side has to draw it down meaningfully",
+          "relevance": "Buffer against capital flight",
+          "phase_relevance": [
+            3,
+            4,
+            5
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "TRESEGUSM052N",
+              "name": "Total Reserves excluding Gold"
+            },
+            {
+              "provider": "IMF",
+              "endpoint": "COFER",
+              "name": "Currency Composition of Official Foreign Exchange Reserves"
+            }
+          ]
+        },
+        {
+          "id": "wage_growth",
+          "name": "Wage Growth / Wage-Cost Spiral Indicator",
+          "description": "Wage-cost spiral is key mechanism of inflationary spiral.",
+          "source_quote": "inflation pressures spread to wages and produce a wage-cost spiral. Workers demand higher wages to compensate for their reduced purchasing power",
+          "relevance": "Inflationary persistence mechanism",
+          "phase_relevance": [
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "CES0500000003",
+              "name": "Average Hourly Earnings"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "ECIWAG",
+              "name": "Employment Cost Index - Wages"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "AHETPI",
+              "name": "Average Hourly Earnings - Production Workers"
+            }
+          ]
+        }
+      ]
+    },
+    "economic_activity": {
+      "description": "Real economy indicators - GDP, employment, capacity",
+      "indicators": [
+        {
+          "id": "real_gdp_growth",
+          "name": "Real GDP Growth",
+          "description": "Economy runs hot at bubble top, contracts ~10% in archetypal depression.",
+          "source_quote": "economic activity has fallen about 10 percent",
+          "relevance": "Cycle phase identification",
+          "phase_relevance": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "GDPC1",
+              "name": "Real GDP"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "A191RL1Q225SBEA",
+              "name": "Real GDP Growth Rate"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "GDPPOT",
+              "name": "Real Potential GDP (CBO)"
+            }
+          ]
+        },
+        {
+          "id": "real_gdp_per_capita",
+          "name": "Real GDP per Capita (Log)",
+          "description": "Long-term productivity trend. Dalio shows 120+ year charts for 8 countries.",
+          "source_quote": "in the long run they fade in importance relative to productivity, which is more forceful",
+          "relevance": "Long-term context for crisis severity",
+          "phase_relevance": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "A939RX0Q048SBEA",
+              "name": "Real GDP per Capita"
+            }
+          ]
+        },
+        {
+          "id": "unemployment_rate",
+          "name": "Unemployment Rate",
+          "description": "At cyclical lows during bubble top. Rises to 10-15% in depression.",
+          "source_quote": "unemployment has risen to around 10 to 15 percent",
+          "relevance": "Labor market slack and social stress",
+          "phase_relevance": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "UNRATE",
+              "name": "Civilian Unemployment Rate"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "U6RATE",
+              "name": "U-6 Unemployment Rate"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "ICSA",
+              "name": "Initial Jobless Claims"
+            }
+          ]
+        },
+        {
+          "id": "capacity_utilization",
+          "name": "Capacity Utilization",
+          "description": "Demand pressing against capacity at bubble top.",
+          "source_quote": "the economy is then operating at a high rate, with demand pressing up against the capacity to produce",
+          "relevance": "Overheating signal",
+          "phase_relevance": [
+            2,
+            3
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "TCU",
+              "name": "Capacity Utilization: Total Industry"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "MCUMFN",
+              "name": "Capacity Utilization: Manufacturing"
+            }
+          ]
+        },
+        {
+          "id": "gdp_output_gap",
+          "name": "Output Gap (GDP vs Potential)",
+          "description": "Positive gap at top, large negative gap in depression.",
+          "relevance": "Overheating vs slack measurement",
+          "phase_relevance": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "GDPPOT",
+              "name": "CBO Potential GDP"
+            },
+            {
+              "provider": "derived",
+              "method": "(GDPC1 - GDPPOT) / GDPPOT",
+              "name": "Output Gap"
+            }
+          ]
+        },
+        {
+          "id": "jolts_quit_rate",
+          "name": "JOLTS Quit Rate (Total and Professional Services)",
+          "description": "Voluntary quits measure worker confidence. Professional services quit rate specifically signals white-collar labor market health \u2014 the sector most tied to AI/tech cycle.",
+          "relevance": "Leading indicator of labor market turning points. Falling quit rate = workers losing confidence = early cycle weakening signal. Professional services cut isolates the knowledge economy.",
+          "phase_relevance": [
+            2,
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "JTSQUR",
+              "name": "JOLTS Total Nonfarm Quit Rate"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "JTS540099QUR",
+              "name": "JOLTS Quit Rate - Professional and Business Services"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "JTSJOR",
+              "name": "JOLTS Job Openings Rate"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "JTSJER",
+              "name": "JOLTS Job Openings to Unemployed Ratio (derived)"
+            }
+          ]
+        },
+        {
+          "id": "initial_claims_by_sector",
+          "name": "Initial Jobless Claims by Industry (White-Collar Focus)",
+          "description": "Total ICSA masks composition. White-collar claims (information, finance, professional services) rising while blue-collar stable signals a different recession than the reverse. Tech layoffs hitting claims = AI capex retrenchment signal.",
+          "relevance": "Composition of job losses matters as much as level. Professional/tech claims rising = knowledge economy recession, directly threatens AI investment thesis.",
+          "phase_relevance": [
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "ICSA",
+              "name": "Initial Claims - Total (for context)"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "CCSA",
+              "name": "Continued Claims - Total"
+            },
+            {
+              "provider": "DOL",
+              "url": "https://oui.doleta.gov/unemploy/claims_arch.asp",
+              "name": "DOL Extended Mass Layoffs / WARN Act Filings by Industry"
+            },
+            {
+              "provider": "DOL",
+              "url": "https://oui.doleta.gov/unemploy/DataDashboard.asp",
+              "name": "DOL UI Claims Dashboard - State and Industry Detail"
+            },
+            {
+              "provider": "challenger",
+              "url": "https://www.challengergray.com",
+              "name": "Challenger, Gray & Christmas Job Cuts by Industry"
+            }
+          ]
+        },
+        {
+          "id": "new_business_formation",
+          "name": "New Business Applications (Census Bureau)",
+          "description": "Census Business Applications (BA) and High-Propensity Business Applications (HBA). Collapsed before 2008, surged post-COVID. Leading indicator of entrepreneurial confidence and future job creation.",
+          "relevance": "Business formation = forward-looking economic dynamism. Falling applications signal that credit conditions, confidence, or demand outlook is deteriorating. HBA specifically filters for applications likely to become employer businesses.",
+          "phase_relevance": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "data_sources": [
+            {
+              "provider": "census",
+              "url": "https://www.census.gov/econ/bfs",
+              "name": "Census Bureau Business Formation Statistics (BFS)"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BABATOTALSAUS",
+              "name": "Business Applications - Total"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BAHBATOTALSAUS",
+              "name": "High-Propensity Business Applications"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "BABAINCSAUS",
+              "name": "Business Applications with Planned Wages (Incorporated)"
+            }
+          ]
+        }
+      ]
+    },
+    "wealth_inequality_and_political": {
+      "description": "Wealth distribution and populism indicators",
+      "indicators": [
+        {
+          "id": "wealth_inequality",
+          "name": "Wealth Shares (Top 0.1% vs Bottom 90%)",
+          "description": "Both 1930s and current period: top 0.1% wealth \u2248 bottom 90% combined.",
+          "source_quote": "the net worth of the top 0.1 percent of the population equaled approximately that of the bottom 90 percent combined",
+          "relevance": "Political stress and populism driver",
+          "phase_relevance": [
+            2,
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "WID",
+              "url": "https://wid.world",
+              "name": "World Inequality Database"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "WFRBST01134",
+              "name": "Share of Total Net Worth - Top 1%"
+            },
+            {
+              "provider": "FRED",
+              "series_id": "WFRBSB50215",
+              "name": "Share of Total Net Worth - Bottom 50%"
+            }
+          ]
+        },
+        {
+          "id": "income_inequality",
+          "name": "Income Inequality (Gini / Top Income Shares)",
+          "description": "Rising inequality increases economic and political conflict.",
+          "source_quote": "if rich people share a budget with poor people and there is an economic downturn, there will be economic and political conflict",
+          "relevance": "Social cohesion and redistribution pressure",
+          "phase_relevance": [
+            2,
+            3,
+            4
+          ],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "SIPOVGINIUSA",
+              "name": "Gini Index for US"
+            },
+            {
+              "provider": "census",
+              "endpoint": "income/inequality",
+              "name": "Census Bureau Income Data"
+            }
+          ]
+        },
+        {
+          "id": "populism_index",
+          "name": "Populism Indicator",
+          "description": "Left and right populism rises during hard times following bubbles.",
+          "source_quote": "populism on both the left and the right tends to emerge... both inequality and populism are on the rise in the US today, much as they were in the 1930s",
+          "relevance": "Political risk to policy effectiveness",
+          "phase_relevance": [
+            3,
+            4,
+            5
+          ],
+          "data_sources": [
+            {
+              "provider": "custom",
+              "metric": "congressional_polarization",
+              "name": "DW-NOMINATE Congressional Polarization Score"
+            },
+            {
+              "provider": "gallup",
+              "metric": "institutional_trust",
+              "name": "Gallup Trust in Government/Institutions"
+            },
+            {
+              "provider": "survey",
+              "metric": "right_wrong_direction",
+              "name": "Right/Wrong Direction Poll Averages"
+            }
+          ]
+        }
+      ]
+    },
+    "war_and_geopolitical": {
+      "description": "War economy indicators from the wartime chapter",
+      "indicators": [
+        {
+          "id": "military_spending_pct_gdp",
+          "name": "Military Spending as % of GDP",
+          "description": "Increases ~5x during major wars. Currently relevant for great power competition assessment.",
+          "source_quote": "both military spending and number of soldiers as a percent of the population increase by around five times",
+          "relevance": "Wartime economic shift indicator",
+          "phase_relevance": [],
+          "data_sources": [
+            {
+              "provider": "FRED",
+              "series_id": "FDEFX",
+              "name": "Federal Defense Expenditures"
+            },
+            {
+              "provider": "SIPRI",
+              "url": "https://www.sipri.org/databases/milex",
+              "name": "SIPRI Military Expenditure Database"
+            },
+            {
+              "provider": "worldbank",
+              "metric": "MS.MIL.XPND.GD.ZS",
+              "name": "Military Expenditure % GDP"
+            }
+          ]
+        },
+        {
+          "id": "military_personnel_pct_pop",
+          "name": "Military Personnel as % of Population",
+          "description": "20% of US workforce shifted to military in WWII.",
+          "relevance": "Labor market and production capacity impact",
+          "phase_relevance": [],
+          "data_sources": [
+            {
+              "provider": "DOD",
+              "endpoint": "personnel",
+              "name": "Active Duty Military Personnel"
+            },
+            {
+              "provider": "worldbank",
+              "metric": "MS.MIL.TOTL.TF.ZS",
+              "name": "Armed Forces as % of Total Labor Force"
+            }
+          ]
+        },
+        {
+          "id": "geopolitical_risk_index",
+          "name": "Geopolitical Risk Index",
+          "description": "Economic rivalries within and between countries leading to conflict.",
+          "source_quote": "economic rivalries within and between countries often lead to fighting in order to establish which entities are most powerful",
+          "relevance": "War risk assessment",
+          "data_sources": [
+            {
+              "provider": "academic",
+              "url": "https://www.matteoiacoviello.com/gpr.htm",
+              "name": "Caldara-Iacoviello Geopolitical Risk Index"
+            },
+            {
+              "provider": "custom",
+              "metric": "trade_war_tariff_rate",
+              "name": "Average Tariff Rate on Imports"
+            }
+          ]
+        }
+      ]
+    },
+    "modern_indicators_not_in_historical_cycles": {
+      "description": "Indicators relevant to today's economy that did not exist or were not measurable in past debt cycles",
+      "subcategories": {
+        "technology_and_ai": {
+          "description": "AI/tech sector is a potential bubble vector and structural economic force unique to current cycle",
+          "indicators": [
+            {
+              "id": "semiconductor_sales",
+              "name": "Global Semiconductor Sales / Chip Revenue",
+              "description": "Semiconductors are the new critical infrastructure. Concentration risk (TSMC/NVIDIA) and capex cycles create bubble dynamics.",
+              "relevance": "Capex-driven bubble potential; supply chain vulnerability; AI investment proxy",
+              "data_sources": [
+                {
+                  "provider": "SIA",
+                  "url": "https://www.semiconductors.org",
+                  "name": "Semiconductor Industry Association - Monthly Sales"
+                },
+                {
+                  "provider": "market",
+                  "tickers": [
+                    "NVDA",
+                    "AMD",
+                    "INTC",
+                    "TSM"
+                  ],
+                  "name": "Major Semiconductor Company Revenues"
+                },
+                {
+                  "provider": "FRED",
+                  "series_id": "IPG3344S",
+                  "name": "Industrial Production: Semiconductors"
+                }
+              ]
+            },
+            {
+              "id": "ai_capex_spending",
+              "name": "AI-Related Capital Expenditures",
+              "description": "Hyperscaler AI capex (MSFT, GOOG, META, AMZN) is unprecedented. Mirrors speculative infrastructure buildouts of past bubbles.",
+              "relevance": "Potential overinvestment/bubble in AI infrastructure. Parallels to 1990s telecom capex bubble.",
+              "data_sources": [
+                {
+                  "provider": "earnings",
+                  "companies": [
+                    "MSFT",
+                    "GOOG",
+                    "META",
+                    "AMZN",
+                    "ORCL"
+                  ],
+                  "metric": "capex",
+                  "name": "Hyperscaler Quarterly Capex"
+                },
+                {
+                  "provider": "market",
+                  "metric": "data_center_reit_occupancy",
+                  "name": "Data Center REIT Metrics"
+                }
+              ]
+            },
+            {
+              "id": "ai_revenue_vs_capex",
+              "name": "AI Revenue Generation vs AI Capital Investment",
+              "description": "Key bubble test: is the investment generating sufficient returns? Parallels 'interest payments covered by borrowing more rather than by income growth.'",
+              "relevance": "Return on AI investment - the fundamental sustainability question",
+              "data_sources": [
+                {
+                  "provider": "derived",
+                  "method": "cloud_ai_revenue / ai_capex",
+                  "name": "AI Revenue-to-Capex Ratio"
+                },
+                {
+                  "provider": "earnings",
+                  "companies": [
+                    "MSFT",
+                    "GOOG",
+                    "AMZN"
+                  ],
+                  "metric": "cloud_revenue_growth",
+                  "name": "Cloud/AI Revenue Growth"
+                }
+              ]
+            },
+            {
+              "id": "ai_token_usage",
+              "name": "AI API Token Usage / LLM Inference Volume",
+              "description": "Proxy for real AI adoption vs hype. Growing token usage = real demand; stagnation = speculative excess.",
+              "relevance": "Fundamental demand validation for AI capex",
+              "data_sources": [
+                {
+                  "provider": "company_reports",
+                  "companies": [
+                    "OpenAI",
+                    "Anthropic",
+                    "Google"
+                  ],
+                  "name": "API Usage Metrics"
+                },
+                {
+                  "provider": "proxy",
+                  "metric": "gpu_cloud_spot_prices",
+                  "name": "GPU Cloud Spot Pricing (inverse of utilization)"
+                }
+              ]
+            },
+            {
+              "id": "ai_related_debt_issuance",
+              "name": "AI-Related Corporate Debt Issuance",
+              "description": "Companies issuing debt to fund AI buildout. Leveraged AI bets parallel leveraged asset purchases in classic bubbles.",
+              "relevance": "Leveraged speculation on AI parallels 'purchases being financed by high leverage'",
+              "data_sources": [
+                {
+                  "provider": "bloomberg",
+                  "metric": "ai_tagged_bond_issuance",
+                  "name": "Corporate Bond Issuance with AI Use-of-Proceeds"
+                },
+                {
+                  "provider": "pitchbook",
+                  "metric": "ai_venture_debt",
+                  "name": "AI Venture Debt/Convertible Issuance"
+                }
+              ]
+            },
+            {
+              "id": "tech_concentration_sp500",
+              "name": "Tech/AI Concentration in S&P 500",
+              "description": "Mag-7 concentration is historically extreme. Single-sector risk for entire market.",
+              "relevance": "Concentrated bubble risk - losses won't be 'well distributed across the economy'",
+              "data_sources": [
+                {
+                  "provider": "market",
+                  "metric": "top10_sp500_weight",
+                  "name": "Top 10 S&P 500 Stocks % of Total Market Cap"
+                },
+                {
+                  "provider": "market",
+                  "metric": "equal_vs_cap_weighted",
+                  "name": "S&P 500 Equal Weight vs Cap Weight Ratio"
+                }
+              ]
+            },
+            {
+              "id": "software_subscription_debt",
+              "name": "Software/SaaS Subscription Obligation Leverage",
+              "description": "Modern form of hidden leverage - recurring obligations not captured in traditional debt metrics.",
+              "relevance": "Non-traditional debt burden underestimated by standard metrics",
+              "data_sources": [
+                {
+                  "provider": "sec_filings",
+                  "metric": "remaining_performance_obligations",
+                  "name": "Aggregate RPO from Major SaaS Companies"
+                }
+              ]
+            },
+            {
+              "id": "saas_net_revenue_retention",
+              "name": "SaaS Net Revenue Retention Rates",
+              "description": "NRR measures whether existing enterprise customers are expanding (>100%) or contracting (<100%) their spend. Falling NRR across public SaaS companies is a leading indicator of enterprise budget cuts \u2014 the demand side complement to our existing SaaS obligation (supply side) indicator.",
+              "relevance": "Dalio's framework tests whether investment is generating returns. NRR is the direct enterprise software equivalent: are companies getting enough value from their AI/software investments to expand spend, or are they cutting? Falling NRR + rising AI capex = the exact 'interest payments covered by borrowing more rather than income growth' unsustainability signal.",
+              "data_sources": [
+                {
+                  "provider": "earnings",
+                  "companies": [
+                    "CRM",
+                    "SNOW",
+                    "DDOG",
+                    "NET",
+                    "ZS",
+                    "CRWD",
+                    "MDB"
+                  ],
+                  "metric": "net_revenue_retention",
+                  "name": "Public SaaS Company NRR from Earnings Reports"
+                },
+                {
+                  "provider": "bessemer",
+                  "url": "https://www.bvp.com/cloud-index",
+                  "name": "Bessemer Cloud Index - Median NRR"
+                },
+                {
+                  "provider": "jamin_ball",
+                  "url": "https://cloudedjudgement.substack.com",
+                  "name": "Clouded Judgement SaaS Metrics Tracker (Weekly)"
+                }
+              ]
+            }
+          ]
+        },
+        "crypto_and_digital_assets": {
+          "description": "Cryptocurrency and digital asset ecosystem as bubble/alternative currency vector",
+          "indicators": [
+            {
+              "id": "crypto_total_market_cap",
+              "name": "Crypto Total Market Capitalization",
+              "description": "Alternative store of value and speculative vehicle. Parallels capital flight to 'real assets' in inflationary deleveragings.",
+              "relevance": "Currency confidence proxy; speculative excess measure; capital flight alternative",
+              "data_sources": [
+                {
+                  "provider": "coingecko",
+                  "metric": "total_market_cap",
+                  "name": "Total Crypto Market Cap"
+                },
+                {
+                  "provider": "market",
+                  "tickers": [
+                    "BTC-USD",
+                    "ETH-USD"
+                  ],
+                  "name": "Major Crypto Prices"
+                }
+              ]
+            },
+            {
+              "id": "stablecoin_supply",
+              "name": "Total Stablecoin Supply",
+              "description": "Dollar-denominated digital currency. Growing supply = growing parallel dollar system outside Fed control.",
+              "relevance": "Shadow monetary system; demand for dollar denomination outside banking",
+              "data_sources": [
+                {
+                  "provider": "defi_llama",
+                  "metric": "stablecoin_mcap",
+                  "name": "Total Stablecoin Market Cap"
+                },
+                {
+                  "provider": "tether",
+                  "metric": "usdt_supply",
+                  "name": "USDT Outstanding Supply"
+                }
+              ]
+            },
+            {
+              "id": "defi_tvl",
+              "name": "DeFi Total Value Locked",
+              "description": "Unregulated leveraged lending in crypto parallels shadow banking buildup.",
+              "relevance": "Shadow banking analogue in crypto",
+              "data_sources": [
+                {
+                  "provider": "defi_llama",
+                  "metric": "tvl",
+                  "name": "DeFi Total Value Locked"
+                }
+              ]
+            },
+            {
+              "id": "crypto_leverage",
+              "name": "Crypto Exchange Open Interest / Leverage",
+              "description": "Leveraged crypto speculation as speculative excess proxy.",
+              "relevance": "Speculative leverage in new asset class",
+              "data_sources": [
+                {
+                  "provider": "coinglass",
+                  "metric": "total_open_interest",
+                  "name": "Total Crypto Futures Open Interest"
+                },
+                {
+                  "provider": "coinglass",
+                  "metric": "funding_rates",
+                  "name": "Perpetual Futures Funding Rates"
+                }
+              ]
+            }
+          ]
+        },
+        "private_markets_and_alternatives": {
+          "description": "Private equity, private credit, and venture capital - major modern credit channels",
+          "indicators": [
+            {
+              "id": "private_credit_aum",
+              "name": "Private Credit / Direct Lending AUM",
+              "description": "Fastest growing credit channel. Non-bank lending not captured in traditional credit metrics. Modern shadow banking.",
+              "relevance": "Major unregulated credit channel; mark-to-model risks parallel 2008 shadow banking",
+              "data_sources": [
+                {
+                  "provider": "preqin",
+                  "metric": "private_debt_aum",
+                  "name": "Global Private Debt AUM"
+                },
+                {
+                  "provider": "pitchbook",
+                  "metric": "direct_lending_deals",
+                  "name": "Direct Lending Deal Volume"
+                }
+              ]
+            },
+            {
+              "id": "private_equity_dry_powder",
+              "name": "Private Equity Dry Powder and Leverage",
+              "description": "PE leveraged buyout activity and unfunded commitments.",
+              "relevance": "Leveraged buyout cycle as bubble vector; forced selling risk in downturn",
+              "data_sources": [
+                {
+                  "provider": "preqin",
+                  "metric": "pe_dry_powder",
+                  "name": "PE Dry Powder"
+                },
+                {
+                  "provider": "pitchbook",
+                  "metric": "lbo_leverage_multiples",
+                  "name": "Average LBO Debt/EBITDA Multiples"
+                }
+              ]
+            },
+            {
+              "id": "venture_capital_markdowns",
+              "name": "Venture Capital Markdowns and Down Rounds",
+              "description": "VC portfolio markdowns lag public markets. Hidden losses in illiquid portfolios.",
+              "relevance": "Asset-liability mismatch: illiquid assets, liquid liabilities (LP redemptions)",
+              "data_sources": [
+                {
+                  "provider": "pitchbook",
+                  "metric": "down_round_pct",
+                  "name": "% of VC Rounds that are Down Rounds"
+                },
+                {
+                  "provider": "pitchbook",
+                  "metric": "vc_exit_volume",
+                  "name": "VC-Backed IPO and M&A Volume"
+                }
+              ]
+            }
+          ]
+        },
+        "fiscal_and_entitlement": {
+          "description": "Modern fiscal structural issues not present in historical analogues",
+          "indicators": [
+            {
+              "id": "entitlement_spending_trajectory",
+              "name": "Mandatory/Entitlement Spending Trajectory",
+              "description": "Social Security + Medicare + Interest on debt as % of revenue. Structural fiscal rigidity unique in scale.",
+              "relevance": "Fiscal space constraints on crisis response (Dalio's 'lack of authority' impediment)",
+              "data_sources": [
+                {
+                  "provider": "CBO",
+                  "endpoint": "ltbo",
+                  "name": "CBO Long-Term Budget Outlook"
+                },
+                {
+                  "provider": "FRED",
+                  "series_id": "FYOIGDA188S",
+                  "name": "Federal Interest Payments % GDP"
+                }
+              ]
+            },
+            {
+              "id": "interest_on_federal_debt",
+              "name": "Federal Interest Payments as % of GDP and Revenue",
+              "description": "Interest cost approaching historically critical levels. Constrains fiscal response capacity.",
+              "relevance": "Fiscal sustainability and crisis response headroom",
+              "data_sources": [
+                {
+                  "provider": "FRED",
+                  "series_id": "A091RC1Q027SBEA",
+                  "name": "Federal Government Interest Payments"
+                },
+                {
+                  "provider": "treasury",
+                  "endpoint": "interest_cost",
+                  "name": "Monthly Interest Cost on National Debt"
+                }
+              ]
+            },
+            {
+              "id": "treasury_auction_metrics",
+              "name": "Treasury Auction Demand Metrics",
+              "description": "Bid-to-cover ratios, foreign participation, tail size. Measures demand for US government debt.",
+              "relevance": "Direct measure of willingness to fund US fiscal deficits",
+              "data_sources": [
+                {
+                  "provider": "treasury",
+                  "endpoint": "auctions",
+                  "name": "Treasury Auction Results (Bid-to-Cover, Foreign %)"
+                },
+                {
+                  "provider": "FRED",
+                  "series_id": "FDHBFIN",
+                  "name": "Foreign Holders of Federal Debt"
+                }
+              ]
+            }
+          ]
+        },
+        "modern_financial_system": {
+          "description": "Structural features of modern markets not present in historical cases",
+          "indicators": [
+            {
+              "id": "passive_vs_active_share",
+              "name": "Passive Investment Share of Total AUM",
+              "description": "Index funds now >50% of US equity AUM. Creates herding, momentum amplification, and liquidity illusion.",
+              "relevance": "Amplifies bubble/crash dynamics; reduces price discovery",
+              "data_sources": [
+                {
+                  "provider": "ICI",
+                  "metric": "index_fund_share",
+                  "name": "Index Fund % of Total Mutual Fund + ETF AUM"
+                },
+                {
+                  "provider": "morningstar",
+                  "metric": "passive_share",
+                  "name": "Passive Fund Market Share"
+                }
+              ]
+            },
+            {
+              "id": "options_market_volume",
+              "name": "Options Market Volume (esp. 0DTE)",
+              "description": "0-day-to-expiration options and retail options volume. New leverage mechanism and gamma exposure.",
+              "relevance": "New source of leveraged speculation and volatility amplification",
+              "data_sources": [
+                {
+                  "provider": "CBOE",
+                  "metric": "0dte_volume",
+                  "name": "0DTE Options Volume"
+                },
+                {
+                  "provider": "OCC",
+                  "metric": "total_options_volume",
+                  "name": "Total Options Volume"
+                }
+              ]
+            },
+            {
+              "id": "money_market_fund_size",
+              "name": "Money Market Fund Total Assets",
+              "description": "Cash-on-sidelines indicator. Surges when people move to cash before bubble pops.",
+              "source_quote": "people are incentivized to move to cash just before the bubble pops",
+              "relevance": "Risk appetite / flight to safety",
+              "data_sources": [
+                {
+                  "provider": "FRED",
+                  "series_id": "MMMFFAQ027S",
+                  "name": "Money Market Funds Total Financial Assets"
+                },
+                {
+                  "provider": "ICI",
+                  "metric": "mmf_assets",
+                  "name": "ICI Money Market Fund Assets"
+                }
+              ]
+            },
+            {
+              "id": "repo_market_stress",
+              "name": "Repo Market Rates and Stress Indicators",
+              "description": "Modern plumbing. Repo rate spikes signal liquidity stress (as in Sept 2019).",
+              "relevance": "Liquidity crisis early warning in modern financial plumbing",
+              "data_sources": [
+                {
+                  "provider": "FRED",
+                  "series_id": "SOFR",
+                  "name": "Secured Overnight Financing Rate"
+                },
+                {
+                  "provider": "FRED",
+                  "series_id": "RRPONTSYD",
+                  "name": "Overnight Reverse Repo Facility Usage"
+                }
+              ]
+            },
+            {
+              "id": "etf_bond_liquidity_mismatch",
+              "name": "Bond ETF AUM vs Underlying Bond Liquidity",
+              "description": "Bond ETFs promise daily liquidity on illiquid underlying assets. Modern asset-liability mismatch.",
+              "relevance": "Run risk in modern structure - parallels Dalio's 'liquid liabilities to invest in illiquid assets'",
+              "data_sources": [
+                {
+                  "provider": "ICI",
+                  "metric": "bond_etf_aum",
+                  "name": "Total Bond ETF AUM"
+                },
+                {
+                  "provider": "TRACE",
+                  "metric": "corporate_bond_turnover",
+                  "name": "Corporate Bond Turnover/Liquidity"
+                }
+              ]
+            }
+          ]
+        },
+        "labor_and_demographics": {
+          "description": "Modern labor market features affecting cycle dynamics",
+          "indicators": [
+            {
+              "id": "gig_economy_share",
+              "name": "Gig/Contract Worker Share of Labor Force",
+              "description": "Precarious employment not captured in unemployment rate. First to lose income in downturn.",
+              "relevance": "Hidden labor market fragility",
+              "data_sources": [
+                {
+                  "provider": "BLS",
+                  "metric": "contingent_workers",
+                  "name": "BLS Contingent Worker Supplement"
+                },
+                {
+                  "provider": "census",
+                  "metric": "nonemployer_businesses",
+                  "name": "Nonemployer Statistics"
+                }
+              ]
+            },
+            {
+              "id": "immigration_labor_supply",
+              "name": "Immigration-Driven Labor Supply Changes",
+              "description": "Immigration is a politically charged modern variable affecting wages, growth potential, and populism.",
+              "relevance": "Affects potential GDP, wage dynamics, and political populism cycle",
+              "data_sources": [
+                {
+                  "provider": "BLS",
+                  "metric": "foreign_born_labor_force",
+                  "name": "Foreign-Born Labor Force Participation"
+                },
+                {
+                  "provider": "census",
+                  "metric": "net_international_migration",
+                  "name": "Net International Migration"
+                }
+              ]
+            }
+          ]
+        },
+        "supply_chain_and_trade": {
+          "description": "Globalization/deglobalization dynamics affecting current cycle",
+          "indicators": [
+            {
+              "id": "supply_chain_stress",
+              "name": "Global Supply Chain Pressure Index",
+              "description": "Supply chain disruptions cause inflation not from monetary excess but structural shortage.",
+              "relevance": "Differentiates supply-driven vs demand-driven inflation",
+              "data_sources": [
+                {
+                  "provider": "FRED",
+                  "series_id": "GSCPI",
+                  "name": "NY Fed Global Supply Chain Pressure Index"
+                }
+              ]
+            },
+            {
+              "id": "nearshoring_capex",
+              "name": "Reshoring/Nearshoring Capital Investment",
+              "description": "CHIPS Act, IRA driving domestic industrial capex. Productive vs speculative investment distinction.",
+              "relevance": "Structural investment vs speculative capex distinction",
+              "data_sources": [
+                {
+                  "provider": "FRED",
+                  "series_id": "ACDGNO",
+                  "name": "New Orders: Durable Goods - Capital Goods"
+                },
+                {
+                  "provider": "census",
+                  "metric": "manufacturing_construction",
+                  "name": "Construction Spending: Manufacturing"
+                }
+              ]
+            },
+            {
+              "id": "trade_war_tariff_levels",
+              "name": "Average Effective Tariff Rates",
+              "description": "Tariff escalation parallels 1930s Smoot-Hawley dynamics. Economic conflict precursor to potential military conflict per Dalio.",
+              "source_quote": "economic conflicts between the rich/capitalist/political right and the poor/proletariat/political left... conflicts arising among comparably strong economic and military powers",
+              "relevance": "Economic warfare indicator; deglobalization measurement",
+              "data_sources": [
+                {
+                  "provider": "USITC",
+                  "metric": "average_tariff_rate",
+                  "name": "US Average Applied Tariff Rate"
+                },
+                {
+                  "provider": "WTO",
+                  "metric": "trade_restrictions",
+                  "name": "WTO Trade Monitoring Reports"
+                }
+              ]
+            }
+          ]
+        },
+        "climate_and_energy": {
+          "description": "Energy transition costs and climate risks as modern debt/fiscal factors",
+          "indicators": [
+            {
+              "id": "energy_transition_investment",
+              "name": "Clean Energy Investment as % of Total Energy Investment",
+              "description": "Massive capex cycle with uncertain returns. Parallels historical infrastructure buildouts.",
+              "relevance": "Capital allocation and debt issuance driver",
+              "data_sources": [
+                {
+                  "provider": "IEA",
+                  "metric": "clean_energy_investment",
+                  "name": "IEA World Energy Investment - Clean Energy"
+                },
+                {
+                  "provider": "BNEF",
+                  "metric": "energy_transition_investment",
+                  "name": "BloombergNEF Annual Energy Transition Investment"
+                }
+              ]
+            },
+            {
+              "id": "climate_insurance_losses",
+              "name": "Insured Climate/Natural Disaster Losses",
+              "description": "Growing tail risk to financial system. Uninsurable risk = hidden government liability.",
+              "relevance": "Fiscal contingent liability and financial system shock risk",
+              "data_sources": [
+                {
+                  "provider": "swiss_re",
+                  "metric": "insured_losses",
+                  "name": "Swiss Re Sigma Natural Catastrophe Insured Losses"
+                },
+                {
+                  "provider": "NOAA",
+                  "metric": "billion_dollar_disasters",
+                  "name": "NOAA Billion-Dollar Disaster Count"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "policy_response_framework": {
+    "description": "Four levers for managing debt crises, with frequency of historical use",
+    "levers": [
+      {
+        "id": "austerity",
+        "name": "Austerity (Spending Cuts + Tax Increases)",
+        "description": "Deflationary. Typically tried first but insufficient alone. Cutting spending also cuts income.",
+        "source_quote": "even deep austerity doesn't bring debt and income back into balance"
+      },
+      {
+        "id": "debt_defaults_restructuring",
+        "name": "Debt Defaults / Restructurings",
+        "description": "Deflationary. Needed to clean bad debts but cascading defaults are devastating.",
+        "historical_frequency": {
+          "bank_restructuring_mergers": "81%",
+          "recapitalization": "73%",
+          "nationalizations": "60%",
+          "asset_management_companies": "38%",
+          "sovereign_default_restructuring": "35%",
+          "losses_imposed_on_depositors": "29%"
+        }
+      },
+      {
+        "id": "money_printing_monetization",
+        "name": "Money Printing / Debt Monetization",
+        "description": "Inflationary/stimulative. Inevitable in all deleveragings. Two waves: liquidity injection then asset purchases.",
+        "historical_frequency": {
+          "emergency_lending_liquidity": "88%",
+          "bank_liability_guarantee": "58%",
+          "bank_holiday_deposit_freeze": "21%"
+        }
+      },
+      {
+        "id": "wealth_transfers",
+        "name": "Wealth Transfers (Redistribution)",
+        "description": "Politically difficult. Rarely sufficient alone without revolution. Takes form of income/property/consumption taxes.",
+        "historical_frequency": {
+          "imf_program": "52%"
+        }
+      }
+    ],
+    "monetary_policy_types": [
+      {
+        "id": "mp1",
+        "name": "Monetary Policy 1 - Interest Rate Cuts",
+        "description": "Most effective, broadest impact. Limited when rates hit 0%.",
+        "effectiveness": "High when rates > 0%"
+      },
+      {
+        "id": "mp2",
+        "name": "Monetary Policy 2 - QE (Asset Purchases)",
+        "description": "Affects investors/savers. Benefits wealthy disproportionately. Declining effectiveness over time.",
+        "effectiveness": "Highest when risk premiums are large, declines as pushed down"
+      },
+      {
+        "id": "mp3",
+        "name": "Monetary Policy 3 - Direct Spending Support",
+        "description": "Money directly to spenders. Helicopter money, fiscal-monetary coordination, debt jubilee.",
+        "effectiveness": "Most effective for stimulating actual spending when wealth gap large"
+      }
+    ]
+  },
+  "archetypal_benchmarks": {
+    "description": "Key quantitative benchmarks from the archetypal cases for dashboard comparison",
+    "bubble_conditions": {
+      "debt_growing_faster_than_income": {
+        "avg": "40%",
+        "range": "14%-79%"
+      },
+      "debt_growing_rapidly": {
+        "avg": "32%",
+        "range": "17%-45%"
+      },
+      "income_growth_high_but_slower_than_debt": {
+        "avg": "13%",
+        "range": "8%-20%"
+      },
+      "equity_market_rally": {
+        "avg": "48%",
+        "range": "22%-68%"
+      },
+      "yield_curve_flattening": {
+        "avg": "1.4%",
+        "range": "0.9%-1.7%"
+      },
+      "total_debt_to_gdp_at_peak": "~300%"
+    },
+    "policy_response_benchmarks": {
+      "length_of_contraction_months": {
+        "avg": 55,
+        "range": "22-79"
+      },
+      "fx_decline_vs_gold": {
+        "avg": "-44%",
+        "range": "-58% to -37%"
+      },
+      "peak_money_creation_pct_gdp_ann": {
+        "avg": "4%",
+        "range": "1%-9%"
+      },
+      "peak_fiscal_deficit": {
+        "avg": "-6%",
+        "range": "-14% to -1%"
+      }
+    },
+    "recovery_conditions": {
+      "equity_drawdown_length_months": {
+        "avg": 119,
+        "range": "60-249"
+      },
+      "gdp_drawdown_length_months": {
+        "avg": 72,
+        "range": "25-106"
+      },
+      "debt_to_gdp_change_post_stimulation": {
+        "avg": "-54%",
+        "range": "-70% to -29%"
+      }
+    },
+    "depression_depth": {
+      "equity_decline": "~50%",
+      "economic_activity_decline": "~10%",
+      "unemployment_peak": "10-15%",
+      "aggressive_stimulation_timing": "2-3 years into depression"
+    }
+  },
+  "international_markets": {
+    "description": "Country-specific indicators for markets with convex/concave exposure to US debt cycle dynamics",
+    "rationale": {
+      "upside_exposure": {
+        "countries": [
+          "Taiwan",
+          "South Korea",
+          "Japan"
+        ],
+        "thesis": "These economies are convex to the upside of current trends: Taiwan and Korea are direct beneficiaries of the AI/semiconductor capex boom and sit at the center of the technology supply chain. Japan is a major creditor nation undergoing its own monetary policy normalization after decades of ZIRP/QE, with massive holdings of US Treasuries. All three are geopolitically exposed to US-China tensions, meaning conflict risk creates asymmetric downside. Their markets amplify US tech cycle moves.",
+        "key_dynamics": [
+          "Taiwan: TSMC concentration = leveraged bet on AI capex cycle. Geopolitical tail risk from China. Currency peg dynamics.",
+          "South Korea: Samsung/SK Hynix memory cycle, chaebols as leveraged entities, won sensitivity to dollar strength, high household debt.",
+          "Japan: Largest foreign holder of US Treasuries, BOJ policy normalization, yen carry trade unwind risk, aging demographics."
+        ]
+      },
+      "downside_exposure": {
+        "countries": [
+          "India",
+          "Pakistan",
+          "Philippines"
+        ],
+        "thesis": "These economies are concave to the downside: vulnerable to capital flight, dollar strength, commodity price spikes, and tightening global liquidity. They have large current account deficits or remittance dependencies, significant foreign-currency-denominated debt, and less monetary policy flexibility. They represent the classic emerging market victims in Dalio's inflationary depression framework where 'when so much money leaves the country that lending dries up, the central bank is faced with the choice of letting the credit markets tighten or printing money.'",
+        "key_dynamics": [
+          "India: Growing but vulnerable to oil price shocks, capital flow reversals, rupee pressure. Large fiscal deficits. Rising private credit.",
+          "Pakistan: Recurrent IMF programs, FX reserve crises, high inflation, debt distress. Classic inflationary deleveraging candidate.",
+          "Philippines: Remittance-dependent, dollar-sensitive, current account vulnerability, limited FX reserves relative to imports."
+        ]
+      }
+    },
+    "country_profiles": {
+      "taiwan": {
+        "code": "TWN",
+        "currency": "TWD",
+        "exposure_type": "upside_convex",
+        "key_risk": "Geopolitical (China invasion/blockade scenario); semiconductor concentration",
+        "indicators": [
+          {
+            "id": "twn_semiconductor_exports",
+            "name": "Taiwan Semiconductor Export Value",
+            "description": "Semiconductors are ~35% of Taiwan's exports. Direct proxy for global AI/chip demand.",
+            "data_sources": [
+              {
+                "provider": "MOEA",
+                "url": "https://www.trade.gov.tw",
+                "name": "Taiwan Bureau of Foreign Trade - Export Statistics"
+              },
+              {
+                "provider": "TSMC",
+                "metric": "quarterly_revenue",
+                "name": "TSMC Monthly Revenue Reports"
+              },
+              {
+                "provider": "market",
+                "ticker": "TSM",
+                "name": "TSMC ADR Price"
+              }
+            ]
+          },
+          {
+            "id": "twn_taiex_index",
+            "name": "TAIEX Stock Index",
+            "description": "Tech-heavy index highly correlated with global semiconductor cycle.",
+            "data_sources": [
+              {
+                "provider": "market",
+                "ticker": "^TWII",
+                "name": "Taiwan Weighted Index (TAIEX)"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "SPASTT01TWM661N",
+                "name": "Share Prices for Taiwan"
+              }
+            ]
+          },
+          {
+            "id": "twn_fx_reserves",
+            "name": "Taiwan Foreign Exchange Reserves",
+            "description": "Central bank buffer against capital flight. Taiwan maintains large reserves relative to GDP.",
+            "data_sources": [
+              {
+                "provider": "CBC",
+                "url": "https://www.cbc.gov.tw",
+                "name": "Central Bank of Taiwan - Foreign Exchange Reserves"
+              },
+              {
+                "provider": "IMF",
+                "dataset": "IFS",
+                "series": "TWN.RAXG_USD",
+                "name": "IMF IFS - Total Reserves"
+              }
+            ]
+          },
+          {
+            "id": "twn_usd_twd",
+            "name": "USD/TWD Exchange Rate",
+            "description": "Currency managed by CBC. Weakening = capital outflow signal; strengthening = export competitiveness risk.",
+            "data_sources": [
+              {
+                "provider": "FRED",
+                "series_id": "DEXTWUS",
+                "name": "Taiwan Dollar to US Dollar Exchange Rate"
+              },
+              {
+                "provider": "market",
+                "ticker": "TWD=X",
+                "name": "USD/TWD Spot Rate"
+              }
+            ]
+          },
+          {
+            "id": "twn_current_account",
+            "name": "Taiwan Current Account Balance (% GDP)",
+            "description": "Persistently positive. Deterioration would signal structural shift.",
+            "data_sources": [
+              {
+                "provider": "IMF",
+                "dataset": "WEO",
+                "series": "BCA_NGDPD",
+                "country": "TWN",
+                "name": "IMF WEO Current Account % GDP"
+              },
+              {
+                "provider": "worldbank",
+                "metric": "BN.CAB.XOKA.GD.ZS",
+                "country": "TWN",
+                "name": "World Bank Current Account % GDP"
+              }
+            ]
+          },
+          {
+            "id": "twn_geopolitical_risk",
+            "name": "Taiwan Strait Geopolitical Risk Indicators",
+            "description": "PLA military activity, ADIZ incursions, diplomatic signals.",
+            "data_sources": [
+              {
+                "provider": "CSIS",
+                "url": "https://chinapower.csis.org",
+                "name": "CSIS ChinaPower Taiwan Tracker"
+              },
+              {
+                "provider": "academic",
+                "url": "https://www.matteoiacoviello.com/gpr.htm",
+                "name": "Geopolitical Risk Index - Taiwan component"
+              }
+            ]
+          }
+        ]
+      },
+      "south_korea": {
+        "code": "KOR",
+        "currency": "KRW",
+        "exposure_type": "upside_convex",
+        "key_risk": "Household debt (highest in OECD relative to GDP); chaebol leverage; won depreciation",
+        "indicators": [
+          {
+            "id": "kor_kospi_index",
+            "name": "KOSPI Stock Index",
+            "description": "Export-driven market, heavy semiconductor/auto/shipbuilding weight.",
+            "data_sources": [
+              {
+                "provider": "market",
+                "ticker": "^KS11",
+                "name": "KOSPI Composite Index"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "SPASTT01KRM661N",
+                "name": "Share Prices for Korea"
+              }
+            ]
+          },
+          {
+            "id": "kor_household_debt_to_gdp",
+            "name": "South Korea Household Debt to GDP",
+            "description": "Among highest globally (~105% GDP). Dalio's framework: concentrated debt is more dangerous than distributed debt.",
+            "data_sources": [
+              {
+                "provider": "BIS",
+                "dataset": "credit/total",
+                "country": "KR",
+                "name": "BIS Total Credit to Households - Korea"
+              },
+              {
+                "provider": "BOK",
+                "url": "https://ecos.bok.or.kr",
+                "name": "Bank of Korea Economic Statistics - Household Credit"
+              }
+            ]
+          },
+          {
+            "id": "kor_semiconductor_exports",
+            "name": "South Korea Semiconductor Export Value",
+            "description": "Samsung and SK Hynix memory chips. Memory cycle is more volatile than logic (TSMC).",
+            "data_sources": [
+              {
+                "provider": "KITA",
+                "url": "https://www.kita.net",
+                "name": "Korea International Trade Association - Export by Product"
+              },
+              {
+                "provider": "market",
+                "tickers": [
+                  "005930.KS",
+                  "000660.KS"
+                ],
+                "name": "Samsung Electronics / SK Hynix share prices"
+              }
+            ]
+          },
+          {
+            "id": "kor_usd_krw",
+            "name": "USD/KRW Exchange Rate",
+            "description": "Won is a high-beta EM currency. Weakens sharply in global risk-off. 1400+ signals stress.",
+            "data_sources": [
+              {
+                "provider": "FRED",
+                "series_id": "DEXKOUS",
+                "name": "South Korean Won to US Dollar Exchange Rate"
+              },
+              {
+                "provider": "market",
+                "ticker": "KRW=X",
+                "name": "USD/KRW Spot Rate"
+              }
+            ]
+          },
+          {
+            "id": "kor_bok_policy_rate",
+            "name": "Bank of Korea Policy Rate",
+            "description": "BOK rate decisions signal EM monetary policy tension between growth support and currency defense.",
+            "data_sources": [
+              {
+                "provider": "BOK",
+                "url": "https://ecos.bok.or.kr",
+                "name": "Bank of Korea Base Rate"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "IRSTCI01KRM156N",
+                "name": "Korea Short-Term Interest Rate"
+              }
+            ]
+          },
+          {
+            "id": "kor_fx_reserves",
+            "name": "South Korea Foreign Exchange Reserves",
+            "description": "Buffer against won depreciation spirals. Drawing down reserves = defensive posture.",
+            "data_sources": [
+              {
+                "provider": "BOK",
+                "url": "https://ecos.bok.or.kr",
+                "name": "Bank of Korea - Official Reserve Assets"
+              },
+              {
+                "provider": "IMF",
+                "dataset": "IFS",
+                "series": "KOR.RAXG_USD",
+                "name": "IMF IFS - Total Reserves Korea"
+              }
+            ]
+          },
+          {
+            "id": "kor_total_debt_to_gdp",
+            "name": "South Korea Total Credit to Non-Financial Sector (% GDP)",
+            "description": "Government + household + corporate. One of the highest aggregate debt burdens among advanced economies.",
+            "data_sources": [
+              {
+                "provider": "BIS",
+                "dataset": "credit/total",
+                "country": "KR",
+                "name": "BIS Total Credit to Non-Financial Sector - Korea"
+              },
+              {
+                "provider": "BOK",
+                "url": "https://ecos.bok.or.kr",
+                "name": "Bank of Korea Flow of Funds"
+              }
+            ]
+          }
+        ]
+      },
+      "japan": {
+        "code": "JPN",
+        "currency": "JPY",
+        "exposure_type": "upside_convex",
+        "key_risk": "BOJ policy normalization unwind; yen carry trade reversal; largest foreign holder of US Treasuries; demographic decline",
+        "indicators": [
+          {
+            "id": "jpn_nikkei_index",
+            "name": "Nikkei 225 Index",
+            "description": "Japan's 'lost decades' are Dalio's canonical example of a poorly managed deflationary deleveraging.",
+            "data_sources": [
+              {
+                "provider": "market",
+                "ticker": "^N225",
+                "name": "Nikkei 225"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "NIKKEI225",
+                "name": "Nikkei 225 Stock Average"
+              }
+            ]
+          },
+          {
+            "id": "jpn_boj_policy_rate",
+            "name": "BOJ Policy Rate",
+            "description": "After decades at zero/negative, normalization creates global ripple effects. Rate hikes strengthen yen and unwind carry trades.",
+            "data_sources": [
+              {
+                "provider": "BOJ",
+                "url": "https://www.boj.or.jp/en/statistics",
+                "name": "Bank of Japan Policy Rate"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "IRSTCI01JPM156N",
+                "name": "Japan Short-Term Interest Rate"
+              }
+            ]
+          },
+          {
+            "id": "jpn_usd_jpy",
+            "name": "USD/JPY Exchange Rate",
+            "description": "Yen carry trade is one of the largest leveraged positions in global markets. Sharp yen strengthening = global deleveraging event (as in Aug 2024).",
+            "data_sources": [
+              {
+                "provider": "FRED",
+                "series_id": "DEXJPUS",
+                "name": "Japanese Yen to US Dollar Exchange Rate"
+              },
+              {
+                "provider": "market",
+                "ticker": "JPY=X",
+                "name": "USD/JPY Spot Rate"
+              }
+            ]
+          },
+          {
+            "id": "jpn_us_treasury_holdings",
+            "name": "Japan Holdings of US Treasury Securities",
+            "description": "Japan is the largest or second-largest foreign holder of US Treasuries. Selling pressure = direct US interest rate impact.",
+            "data_sources": [
+              {
+                "provider": "treasury",
+                "endpoint": "tic/mfh",
+                "name": "Treasury International Capital - Major Foreign Holders"
+              },
+              {
+                "provider": "MOF",
+                "url": "https://www.mof.go.jp/english",
+                "name": "Japan Ministry of Finance - International Reserves"
+              }
+            ]
+          },
+          {
+            "id": "jpn_govt_debt_to_gdp",
+            "name": "Japan Government Debt to GDP",
+            "description": "At ~260% GDP, the highest in the developed world. Test case for whether a country with debt in its own currency can sustain extreme levels.",
+            "data_sources": [
+              {
+                "provider": "IMF",
+                "dataset": "WEO",
+                "series": "GGXWDG_NGDP",
+                "country": "JPN",
+                "name": "IMF WEO Gross Govt Debt % GDP - Japan"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "GGGDTAJPA188N",
+                "name": "Japan Central Government Debt % GDP"
+              }
+            ]
+          },
+          {
+            "id": "jpn_boj_balance_sheet",
+            "name": "BOJ Balance Sheet / Total Assets",
+            "description": "BOJ owns ~50% of all JGBs. The most extreme QE experiment in history. Unwinding = global bond market event.",
+            "data_sources": [
+              {
+                "provider": "BOJ",
+                "url": "https://www.boj.or.jp/en/statistics/boj/other/acmai",
+                "name": "BOJ Accounts of the Bank of Japan"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "JPNASSETS",
+                "name": "Bank of Japan Total Assets"
+              }
+            ]
+          },
+          {
+            "id": "jpn_10yr_jgb_yield",
+            "name": "Japan 10-Year JGB Yield",
+            "description": "BOJ yield curve control anchor. Rising yields = tightening global financial conditions via carry trade unwind.",
+            "data_sources": [
+              {
+                "provider": "FRED",
+                "series_id": "IRLTLT01JPM156N",
+                "name": "Japan Long-Term Government Bond Yield"
+              },
+              {
+                "provider": "market",
+                "ticker": "^TNX.JP",
+                "name": "Japan 10-Year Government Bond Yield"
+              }
+            ]
+          },
+          {
+            "id": "jpn_yen_carry_trade_proxy",
+            "name": "Yen Carry Trade Size Proxy",
+            "description": "BIS cross-border yen lending as proxy. Unwinding of yen carry trades caused Aug 2024 global market crash.",
+            "data_sources": [
+              {
+                "provider": "BIS",
+                "dataset": "locational_banking",
+                "currency": "JPY",
+                "name": "BIS Locational Banking - Cross-border JPY Claims"
+              },
+              {
+                "provider": "CFTC",
+                "metric": "yen_net_speculative_positions",
+                "name": "CFTC Commitment of Traders - JPY Futures Net Positions"
+              }
+            ]
+          }
+        ]
+      },
+      "india": {
+        "code": "IND",
+        "currency": "INR",
+        "exposure_type": "downside_concave",
+        "key_risk": "Oil import dependency; capital flow reversal; fiscal deficit constraints; rising private credit",
+        "indicators": [
+          {
+            "id": "ind_sensex_nifty",
+            "name": "BSE Sensex / Nifty 50 Index",
+            "description": "India equity market has seen massive retail inflows. Potential bubble in domestic equity participation.",
+            "data_sources": [
+              {
+                "provider": "market",
+                "ticker": "^BSESN",
+                "name": "BSE Sensex"
+              },
+              {
+                "provider": "market",
+                "ticker": "^NSEI",
+                "name": "Nifty 50"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "SPASTT01INM661N",
+                "name": "Share Prices for India"
+              }
+            ]
+          },
+          {
+            "id": "ind_usd_inr",
+            "name": "USD/INR Exchange Rate",
+            "description": "RBI actively manages depreciation. Persistent weakening despite large reserves signals structural pressure.",
+            "data_sources": [
+              {
+                "provider": "FRED",
+                "series_id": "DEXINUS",
+                "name": "Indian Rupees to US Dollar Exchange Rate"
+              },
+              {
+                "provider": "market",
+                "ticker": "INR=X",
+                "name": "USD/INR Spot Rate"
+              }
+            ]
+          },
+          {
+            "id": "ind_fx_reserves",
+            "name": "India Foreign Exchange Reserves",
+            "description": "RBI's war chest. Drawing down reserves to defend rupee is the exact dynamic Dalio describes in inflationary deleveragings.",
+            "data_sources": [
+              {
+                "provider": "RBI",
+                "url": "https://www.rbi.org.in/Scripts/WSSView.aspx",
+                "name": "RBI Weekly Statistical Supplement - Reserves"
+              },
+              {
+                "provider": "IMF",
+                "dataset": "IFS",
+                "series": "IND.RAXG_USD",
+                "name": "IMF IFS - Total Reserves India"
+              }
+            ]
+          },
+          {
+            "id": "ind_current_account",
+            "name": "India Current Account Balance (% GDP)",
+            "description": "Chronic deficit driven by oil imports. Deficit widens when oil rises, creating classic EM vulnerability.",
+            "data_sources": [
+              {
+                "provider": "RBI",
+                "url": "https://www.rbi.org.in",
+                "name": "RBI Balance of Payments Data"
+              },
+              {
+                "provider": "IMF",
+                "dataset": "WEO",
+                "series": "BCA_NGDPD",
+                "country": "IND",
+                "name": "IMF WEO Current Account % GDP - India"
+              }
+            ]
+          },
+          {
+            "id": "ind_fiscal_deficit",
+            "name": "India Fiscal Deficit (% GDP)",
+            "description": "Centre + states combined deficit limits fiscal response capacity in a crisis.",
+            "data_sources": [
+              {
+                "provider": "RBI",
+                "url": "https://www.rbi.org.in",
+                "name": "RBI Handbook of Statistics - Government Finances"
+              },
+              {
+                "provider": "IMF",
+                "dataset": "WEO",
+                "series": "GGXCNL_NGDP",
+                "country": "IND",
+                "name": "IMF WEO General Govt Net Lending/Borrowing - India"
+              }
+            ]
+          },
+          {
+            "id": "ind_cpi_inflation",
+            "name": "India CPI Inflation",
+            "description": "RBI inflation targeting (4% +/-2%). Breach forces rate hikes even during growth slowdown \u2014 the EM central bank dilemma Dalio describes.",
+            "data_sources": [
+              {
+                "provider": "FRED",
+                "series_id": "INDCPIALLMINMEI",
+                "name": "India CPI All Items"
+              },
+              {
+                "provider": "MOSPI",
+                "url": "https://mospi.gov.in",
+                "name": "Ministry of Statistics - Consumer Price Index"
+              }
+            ]
+          },
+          {
+            "id": "ind_rbi_policy_rate",
+            "name": "RBI Repo Rate",
+            "description": "RBI faces Dalio's impossible trinity: can't simultaneously have open capital flows, stable currency, and independent monetary policy.",
+            "data_sources": [
+              {
+                "provider": "RBI",
+                "url": "https://www.rbi.org.in",
+                "name": "RBI Policy Repo Rate"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "IRSTCI01INM156N",
+                "name": "India Short-Term Interest Rate"
+              }
+            ]
+          },
+          {
+            "id": "ind_fpi_flows",
+            "name": "India Foreign Portfolio Investment Flows",
+            "description": "FPI outflows are the leading indicator of the capital flight dynamic Dalio describes. Net selling by FPIs pressures both equities and currency simultaneously.",
+            "data_sources": [
+              {
+                "provider": "NSDL",
+                "url": "https://www.fpi.nsdl.co.in",
+                "name": "NSDL FPI Monitor - Monthly Flows"
+              },
+              {
+                "provider": "SEBI",
+                "url": "https://www.sebi.gov.in",
+                "name": "SEBI FPI Investment Data"
+              }
+            ]
+          },
+          {
+            "id": "ind_private_credit_growth",
+            "name": "India Bank Credit Growth",
+            "description": "Rapid credit growth after NPA cleanup. Monitoring for signs of new credit bubble forming.",
+            "data_sources": [
+              {
+                "provider": "RBI",
+                "url": "https://www.rbi.org.in",
+                "name": "RBI Sectoral Deployment of Bank Credit"
+              },
+              {
+                "provider": "BIS",
+                "dataset": "credit/total",
+                "country": "IN",
+                "name": "BIS Total Credit to Private Non-Financial Sector - India"
+              }
+            ]
+          }
+        ]
+      },
+      "pakistan": {
+        "code": "PAK",
+        "currency": "PKR",
+        "exposure_type": "downside_concave",
+        "key_risk": "Recurrent IMF programs; FX reserve exhaustion; high inflation; debt distress; political instability",
+        "indicators": [
+          {
+            "id": "pak_kse100_index",
+            "name": "KSE-100 Stock Index",
+            "description": "Equity market reflects the boom-bust cycle of IMF programs and capital controls.",
+            "data_sources": [
+              {
+                "provider": "market",
+                "ticker": "^KSE",
+                "name": "KSE-100 Index"
+              },
+              {
+                "provider": "PSX",
+                "url": "https://www.psx.com.pk",
+                "name": "Pakistan Stock Exchange - KSE-100"
+              }
+            ]
+          },
+          {
+            "id": "pak_usd_pkr",
+            "name": "USD/PKR Exchange Rate",
+            "description": "Classic inflationary deleveraging currency. Multiple devaluations, parallel market premiums. Textbook Dalio case.",
+            "data_sources": [
+              {
+                "provider": "SBP",
+                "url": "https://www.sbp.org.pk",
+                "name": "State Bank of Pakistan - Exchange Rates"
+              },
+              {
+                "provider": "market",
+                "ticker": "PKR=X",
+                "name": "USD/PKR Spot Rate"
+              }
+            ]
+          },
+          {
+            "id": "pak_fx_reserves",
+            "name": "Pakistan Foreign Exchange Reserves",
+            "description": "Reserves often fall below 1 month of import cover \u2014 the acute phase of Dalio's inflationary deleveraging.",
+            "data_sources": [
+              {
+                "provider": "SBP",
+                "url": "https://www.sbp.org.pk",
+                "name": "State Bank of Pakistan - Reserves Position"
+              },
+              {
+                "provider": "IMF",
+                "dataset": "IFS",
+                "series": "PAK.RAXG_USD",
+                "name": "IMF IFS - Total Reserves Pakistan"
+              }
+            ]
+          },
+          {
+            "id": "pak_cpi_inflation",
+            "name": "Pakistan CPI Inflation",
+            "description": "Has exceeded 30%+ in recent episodes. Monitors for wage-price spiral dynamics Dalio describes.",
+            "data_sources": [
+              {
+                "provider": "PBS",
+                "url": "https://www.pbs.gov.pk",
+                "name": "Pakistan Bureau of Statistics - CPI"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "PAKCPIALLMINMEI",
+                "name": "Pakistan CPI All Items"
+              }
+            ]
+          },
+          {
+            "id": "pak_govt_debt_to_gdp",
+            "name": "Pakistan Government Debt to GDP",
+            "description": "High and rising. Significant foreign-currency-denominated portion makes it the exact scenario Dalio warns about.",
+            "data_sources": [
+              {
+                "provider": "IMF",
+                "dataset": "WEO",
+                "series": "GGXWDG_NGDP",
+                "country": "PAK",
+                "name": "IMF WEO Gross Govt Debt % GDP - Pakistan"
+              },
+              {
+                "provider": "SBP",
+                "url": "https://www.sbp.org.pk",
+                "name": "State Bank - Domestic and External Debt"
+              }
+            ]
+          },
+          {
+            "id": "pak_external_debt_service",
+            "name": "Pakistan External Debt Service to Exports Ratio",
+            "description": "Foreign currency debt service relative to FX earning capacity. Direct Dalio metric: 'imbalance between external income, external spending, and debt service.'",
+            "data_sources": [
+              {
+                "provider": "worldbank",
+                "metric": "DT.TDS.DECT.EX.ZS",
+                "country": "PAK",
+                "name": "World Bank - Total Debt Service % Exports"
+              },
+              {
+                "provider": "SBP",
+                "url": "https://www.sbp.org.pk",
+                "name": "State Bank - External Debt Servicing"
+              }
+            ]
+          },
+          {
+            "id": "pak_imf_program_status",
+            "name": "Pakistan IMF Program Status and Disbursements",
+            "description": "Pakistan has had 23+ IMF programs. IMF conditionality = externally imposed austerity. 52% of Dalio's historical cases involved IMF programs.",
+            "data_sources": [
+              {
+                "provider": "IMF",
+                "url": "https://www.imf.org/en/Countries/PAK",
+                "name": "IMF Pakistan Country Page - Program Documents"
+              },
+              {
+                "provider": "IMF",
+                "dataset": "lending",
+                "name": "IMF Financial Data - Outstanding Credit to Pakistan"
+              }
+            ]
+          },
+          {
+            "id": "pak_sbp_policy_rate",
+            "name": "State Bank of Pakistan Policy Rate",
+            "description": "Has been raised to 22%+ to defend currency. Classic Dalio dilemma: 'choosing between extreme illiquidity and printing money at an accelerating rate.'",
+            "data_sources": [
+              {
+                "provider": "SBP",
+                "url": "https://www.sbp.org.pk",
+                "name": "SBP Policy Rate"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "IRSTCI01PKM156N",
+                "name": "Pakistan Short-Term Interest Rate"
+              }
+            ]
+          }
+        ]
+      },
+      "philippines": {
+        "code": "PHL",
+        "currency": "PHP",
+        "exposure_type": "downside_concave",
+        "key_risk": "Remittance dependency; current account vulnerability; limited FX reserves; food/energy import dependency",
+        "indicators": [
+          {
+            "id": "phl_psei_index",
+            "name": "PSEi Composite Index",
+            "description": "Philippines equity market. Underperformed regional peers, reflects structural vulnerabilities.",
+            "data_sources": [
+              {
+                "provider": "market",
+                "ticker": "PSEI.PS",
+                "name": "PSEi Composite Index"
+              },
+              {
+                "provider": "PSE",
+                "url": "https://www.pse.com.ph",
+                "name": "Philippine Stock Exchange - Market Summary"
+              }
+            ]
+          },
+          {
+            "id": "phl_usd_php",
+            "name": "USD/PHP Exchange Rate",
+            "description": "Peso weakness reflects dollar strength and capital flow dynamics. Remittance flows provide partial buffer.",
+            "data_sources": [
+              {
+                "provider": "BSP",
+                "url": "https://www.bsp.gov.ph",
+                "name": "Bangko Sentral ng Pilipinas - Exchange Rates"
+              },
+              {
+                "provider": "market",
+                "ticker": "PHP=X",
+                "name": "USD/PHP Spot Rate"
+              }
+            ]
+          },
+          {
+            "id": "phl_ofw_remittances",
+            "name": "OFW Remittance Inflows",
+            "description": "Remittances are ~10% of GDP. A global recession reducing remittances = simultaneous current account and consumption shock. No historical parallel in Dalio's framework.",
+            "data_sources": [
+              {
+                "provider": "BSP",
+                "url": "https://www.bsp.gov.ph",
+                "name": "BSP Overseas Filipinos' Remittances"
+              },
+              {
+                "provider": "worldbank",
+                "metric": "BX.TRF.PWKR.DT.GD.ZS",
+                "country": "PHL",
+                "name": "World Bank - Personal Remittances Received % GDP"
+              }
+            ]
+          },
+          {
+            "id": "phl_fx_reserves",
+            "name": "Philippines Foreign Exchange Reserves",
+            "description": "BSP gross international reserves. Import cover ratio is the key metric.",
+            "data_sources": [
+              {
+                "provider": "BSP",
+                "url": "https://www.bsp.gov.ph",
+                "name": "BSP Gross International Reserves"
+              },
+              {
+                "provider": "IMF",
+                "dataset": "IFS",
+                "series": "PHL.RAXG_USD",
+                "name": "IMF IFS - Total Reserves Philippines"
+              }
+            ]
+          },
+          {
+            "id": "phl_current_account",
+            "name": "Philippines Current Account Balance (% GDP)",
+            "description": "Shifted from surplus to deficit in recent years. Deficit country = vulnerable to Dalio's capital flow reversal dynamic.",
+            "data_sources": [
+              {
+                "provider": "BSP",
+                "url": "https://www.bsp.gov.ph",
+                "name": "BSP Balance of Payments"
+              },
+              {
+                "provider": "IMF",
+                "dataset": "WEO",
+                "series": "BCA_NGDPD",
+                "country": "PHL",
+                "name": "IMF WEO Current Account % GDP - Philippines"
+              }
+            ]
+          },
+          {
+            "id": "phl_cpi_inflation",
+            "name": "Philippines CPI Inflation",
+            "description": "Food and energy import dependency means supply shocks transmit directly to inflation. BSP faces same EM dilemma as RBI.",
+            "data_sources": [
+              {
+                "provider": "PSA",
+                "url": "https://psa.gov.ph",
+                "name": "Philippine Statistics Authority - CPI"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "PHLCPIALLMINMEI",
+                "name": "Philippines CPI All Items"
+              }
+            ]
+          },
+          {
+            "id": "phl_bsp_policy_rate",
+            "name": "BSP Overnight Reverse Repurchase Rate",
+            "description": "BSP policy rate. Rate hikes to defend peso constrain domestic growth \u2014 classic Dalio EM policy dilemma.",
+            "data_sources": [
+              {
+                "provider": "BSP",
+                "url": "https://www.bsp.gov.ph",
+                "name": "BSP Policy Interest Rate"
+              },
+              {
+                "provider": "FRED",
+                "series_id": "IRSTCI01PHM156N",
+                "name": "Philippines Short-Term Interest Rate"
+              }
+            ]
+          },
+          {
+            "id": "phl_govt_debt_to_gdp",
+            "name": "Philippines Government Debt to GDP",
+            "description": "Rose significantly during COVID. Foreign-currency share of debt determines inflationary deleveraging vulnerability.",
+            "data_sources": [
+              {
+                "provider": "IMF",
+                "dataset": "WEO",
+                "series": "GGXWDG_NGDP",
+                "country": "PHL",
+                "name": "IMF WEO Gross Govt Debt % GDP - Philippines"
+              },
+              {
+                "provider": "BTR",
+                "url": "https://www.treasury.gov.ph",
+                "name": "Bureau of the Treasury - National Govt Debt"
+              }
+            ]
+          },
+          {
+            "id": "phl_external_debt_fx_share",
+            "name": "Philippines External Debt and FX-Denominated Share",
+            "description": "Dalio: 'If a nation's debts are in a foreign currency, much more difficult choices have to be made.' FX share of total debt determines crisis severity.",
+            "data_sources": [
+              {
+                "provider": "BSP",
+                "url": "https://www.bsp.gov.ph",
+                "name": "BSP External Debt Statistics"
+              },
+              {
+                "provider": "worldbank",
+                "metric": "DT.DOD.DECT.GN.ZS",
+                "country": "PHL",
+                "name": "World Bank - External Debt Stocks % GNI"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "cross_country_comparison_metrics": {
+      "description": "Standardized metrics available across all 7 countries (US + 6 international) for comparative dashboard panels",
+      "metrics": [
+        {
+          "id": "xc_total_credit_to_gdp",
+          "name": "Total Credit to Non-Financial Sector (% GDP)",
+          "description": "BIS provides this for all target countries. Primary debt burden comparison.",
+          "data_sources": [
+            {
+              "provider": "BIS",
+              "dataset": "credit/total",
+              "countries": [
+                "US",
+                "JP",
+                "KR",
+                "TW",
+                "IN",
+                "PK",
+                "PH"
+              ],
+              "name": "BIS Total Credit to Non-Financial Sector"
+            }
+          ]
+        },
+        {
+          "id": "xc_debt_service_ratio",
+          "name": "Debt Service Ratio",
+          "description": "BIS debt service ratios for cross-country comparison.",
+          "data_sources": [
+            {
+              "provider": "BIS",
+              "dataset": "credit/dsr",
+              "countries": [
+                "US",
+                "JP",
+                "KR",
+                "IN"
+              ],
+              "name": "BIS Debt Service Ratios (available for select countries)"
+            }
+          ]
+        },
+        {
+          "id": "xc_real_effective_exchange_rate",
+          "name": "Real Effective Exchange Rate",
+          "description": "BIS REER for all countries. Shows relative currency strength/weakness.",
+          "data_sources": [
+            {
+              "provider": "BIS",
+              "dataset": "eer",
+              "countries": [
+                "US",
+                "JP",
+                "KR",
+                "TW",
+                "IN",
+                "PK",
+                "PH"
+              ],
+              "name": "BIS Effective Exchange Rate Indices"
+            }
+          ]
+        },
+        {
+          "id": "xc_fx_reserves_months_imports",
+          "name": "FX Reserves in Months of Import Cover",
+          "description": "Standardized reserve adequacy. <3 months = danger zone for EM countries.",
+          "data_sources": [
+            {
+              "provider": "IMF",
+              "dataset": "IFS",
+              "name": "IMF IFS Reserves / Monthly Import Values"
+            },
+            {
+              "provider": "worldbank",
+              "metric": "FI.RES.TOTL.MO",
+              "name": "World Bank - Total Reserves in Months of Imports"
+            }
+          ]
+        },
+        {
+          "id": "xc_current_account_gdp",
+          "name": "Current Account Balance (% GDP)",
+          "description": "Surplus vs deficit countries. Surplus = buffer, deficit = vulnerability to capital flow reversal.",
+          "data_sources": [
+            {
+              "provider": "IMF",
+              "dataset": "WEO",
+              "series": "BCA_NGDPD",
+              "countries": [
+                "USA",
+                "JPN",
+                "KOR",
+                "TWN",
+                "IND",
+                "PAK",
+                "PHL"
+              ],
+              "name": "IMF WEO Current Account % GDP"
+            }
+          ]
+        },
+        {
+          "id": "xc_govt_debt_to_gdp",
+          "name": "General Government Gross Debt (% GDP)",
+          "description": "Fiscal space comparison across all countries.",
+          "data_sources": [
+            {
+              "provider": "IMF",
+              "dataset": "WEO",
+              "series": "GGXWDG_NGDP",
+              "countries": [
+                "USA",
+                "JPN",
+                "KOR",
+                "TWN",
+                "IND",
+                "PAK",
+                "PHL"
+              ],
+              "name": "IMF WEO Gross Govt Debt % GDP"
+            }
+          ]
+        },
+        {
+          "id": "xc_cpi_inflation",
+          "name": "CPI Inflation Rate (YoY)",
+          "description": "Inflation comparison. EM vs DM inflation divergence signals capital flow pressure.",
+          "data_sources": [
+            {
+              "provider": "IMF",
+              "dataset": "WEO",
+              "series": "PCPIPCH",
+              "countries": [
+                "USA",
+                "JPN",
+                "KOR",
+                "TWN",
+                "IND",
+                "PAK",
+                "PHL"
+              ],
+              "name": "IMF WEO CPI Inflation Rate"
+            }
+          ]
+        },
+        {
+          "id": "xc_policy_rate",
+          "name": "Central Bank Policy Rate",
+          "description": "Rate differential drives carry trades and capital flows.",
+          "data_sources": [
+            {
+              "provider": "BIS",
+              "dataset": "cbpol",
+              "countries": [
+                "US",
+                "JP",
+                "KR",
+                "IN",
+                "PK",
+                "PH"
+              ],
+              "name": "BIS Central Bank Policy Rates"
+            },
+            {
+              "provider": "FRED",
+              "series_ids": [
+                "FEDFUNDS",
+                "IRSTCI01JPM156N",
+                "IRSTCI01KRM156N",
+                "IRSTCI01INM156N"
+              ],
+              "name": "FRED Policy Rates by Country"
+            }
+          ]
+        },
+        {
+          "id": "xc_equity_index_usd",
+          "name": "Equity Index Returns (USD-Denominated)",
+          "description": "USD-adjusted returns capture both local market performance and currency impact. The true measure for a US-based investor.",
+          "data_sources": [
+            {
+              "provider": "MSCI",
+              "indices": [
+                "MSCI USA",
+                "MSCI Japan",
+                "MSCI Korea",
+                "MSCI Taiwan",
+                "MSCI India",
+                "MSCI Pakistan",
+                "MSCI Philippines"
+              ],
+              "name": "MSCI Country Indices (USD)"
+            },
+            {
+              "provider": "market",
+              "tickers": [
+                "EWJ",
+                "EWY",
+                "EWT",
+                "INDA",
+                "PAK",
+                "EPHE"
+              ],
+              "name": "iShares Country ETFs (USD-denominated)"
+            }
+          ]
+        },
+        {
+          "id": "xc_external_debt_fx_share",
+          "name": "Foreign Currency Denominated Debt (% Total)",
+          "description": "Dalio's single most important variable for determining deflationary vs inflationary path. Countries with high FX debt share face inflationary deleveraging.",
+          "data_sources": [
+            {
+              "provider": "BIS",
+              "dataset": "debt_securities",
+              "name": "BIS International Debt Securities by Currency"
+            },
+            {
+              "provider": "worldbank",
+              "dataset": "IDS",
+              "name": "World Bank International Debt Statistics - Currency Composition"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
